@@ -110,6 +110,36 @@ too. A full CLI walk-through: [examples/cli.md](examples/cli.md).
 | `polite` | `true` | robots.txt and low per-host rates for crawls. `false` = the engine's faster defaults. |
 | `engine` | `{}` | Advanced engine settings (browser, ranking, fallbacks, rate limits, ...): [docs/configuration.md](docs/configuration.md). |
 
+### Optional features (opt-in)
+
+The defaults are careful. These switches make the tool faster or more persistent; all but the first two rows go into
+`"engine": { ... }`. What each one contacts and what to consider first: [docs/configuration.md](docs/configuration.md).
+
+| You want | Setting | Default |
+|---|---|---|
+| Faster crawls: 6 parallel requests per host; on large crawls the rate adapts to the host, from 8 up to 96 requests/s | `"polite": false` (top level) | `true`: 2 parallel, adapts from 2 up to 4 requests/s |
+| robots.txt used as a hint only (disallowed pages are read last and marked) | `"polite": false` (top level) or `"robots": "use"` | `"obey"` |
+| robots.txt ignored | `"robots": "ignore"` | `"obey"` |
+| Your own limits for crawls | `maxPerHost`, `crawlRate`, `crawlRateMax` | 2, 2, 4 |
+| Archive copy when a site blocks bots, a replacement page on 404, an open equivalent for login pages, Bing when DuckDuckGo fails | `"fallbacks": true` | `false` |
+| Find moved or deleted pages again | `"deadLinkRecovery": true` | `false` |
+| Mullvad: a different exit per website | `"rotateExits": true` | `false` |
+| Mullvad: try a blocked page again through other exits | `"retryOtherExits": 4` (with `rotateExits`) | `0` |
+| Blocked pages: feed, public WordPress API, Common Crawl, equivalent public pages | `"publicRoutes": true` | `false` |
+| Blocked Reddit pages through a public Redlib instance | `"redlib": true` | `false` |
+| Your own SearXNG as a second search source | `"searxngUrl": "http://127.0.0.1:8080"` | off |
+| Your own headers or cookies per host | `"accessFile": "/path/access.json"` | off |
+| Mouse paths and typing like a person in browser `actions` | `"humanLike": true` | `false` |
+| Brave instead of Chromium, WebGL on the real GPU (advanced, manual setup) | `"browserBackend": "brave"`, `"webgl": "gpu"` | `shell`, `software` |
+
+For example, fast crawls that ignore robots.txt:
+
+```json
+{ "polite": false, "engine": { "robots": "ignore" } }
+```
+
+A site that disallows or blocks a request has said no to it. Whether you may go on is your decision and your responsibility.
+
 ## Requirements
 
 | Component | Needed for | Required |
