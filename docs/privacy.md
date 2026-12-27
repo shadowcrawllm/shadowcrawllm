@@ -8,12 +8,14 @@
 | Other hosts a page uses | when a page is rendered: scripts, styles and data from the hosts the page itself loads (known trackers are blocked with `saveData`); redirects are followed to their target |
 | DuckDuckGo (HTML results, no key) | `search_web`; then the result pages it reads |
 | Your own SearXNG instance, and through it the search engines it asks | only with `engine.searxngUrl` ([searxng.md](searxng.md)) |
-| archive.org, Bing | only with `engine.fallbacks` or `engine.deadLinkRecovery` |
+| archive.org, Bing | when a page is gone or blocks bots, or DuckDuckGo fails (`engine.fallbacks`, `engine.deadLinkRecovery`) |
 | api.mullvad.net (Mullvad's public relay list) | only with `engine.rotateExits` |
 | A Redlib instance (third party), the instance list on raw.githubusercontent.com | only with `engine.redlib`, for blocked Reddit pages |
-| index.commoncrawl.org, data.commoncrawl.org; another portal with the same kind of offers | only with `engine.publicRoutes`, for blocked pages |
+| index.commoncrawl.org, data.commoncrawl.org; another portal with the same kind of offers | for blocked pages (`engine.publicRoutes`) |
 | PyPI, npm, the browser download, Hugging Face (model) | only during `install.sh`, after the same VPN check |
 | Anything else (telemetry, update checks, reader services) | never |
+
+With `"polite": true` only the website, the hosts its pages use and DuckDuckGo remain.
 
 For Google and YouTube addresses the request carries the cookie `SOCS=CAI`, the answer "reject all" to their consent
 page; it is the same for everyone and identifies nobody.
@@ -138,10 +140,10 @@ in the data directory (`browsers/`). Between releases the sandbox is what protec
 
 ShadowCrawLLM is built to read pages for a person who asked a question, not to harvest sites.
 
-- **robots.txt**: with `polite` (default) URL listings and large crawls skip what robots.txt disallows. Single
+- **robots.txt**: URL listings and crawls read it, take what it disallows last and mark it. With `polite` they skip it. Single
   pages do not read robots.txt, in the same way a browser does not. Crawl-delay is reported in the details but not waited for; the per-host limits below apply instead.
-- **Rate**: at most 2 parallel requests per host; crawls over 100 pages start at 2 requests per second per host and
-  rise to at most 4 only while the host's response time stays flat. `Retry-After` and HTTP 429 are always respected.
+- **Rate**: at most 6 parallel requests per host; crawls over 100 pages start at 8 requests per second per host and
+  rise to at most 96 only while the host's response time stays flat; with `polite` 2 parallel and 2 to 4 per second. `Retry-After` and HTTP 429 are always respected.
 - **Scope**: crawls stay on the start URL's origin. Page caps: 12 by default, 50 with a question.
 - **What it looks like**: requests carry a current generic browser user agent and a Chrome-like TLS handshake, and the
   headless browser does not announce automation. Requests without the browser name Chrome 149 (the newest version the
@@ -151,10 +153,10 @@ ShadowCrawLLM is built to read pages for a person who asked a question, not to h
   decision (a unique "bot" fingerprint would make you trackable across sites). It also means that a site which only
   checks for bot fingerprints treats the request like a normal visit.
 - **Where it stops**: ShadowCrawLLM does not solve CAPTCHAs, does not log in on its own, and marks login walls and
-  paywalls instead of bypassing them. By default it also takes a refusal (HTTP 401/403, bot block) as the answer. Three
-  optional settings try another route after a refusal; they are off by default and described, with what they mean for
-  you, in [configuration](configuration.md#blocked-pages-off-by-default).
-- **At scale**: if you send many requests to one site, set
+  paywalls instead of bypassing them. After a refusal (HTTP 401/403, bot block) it looks for the same content where it is
+  offered openly; asking again through another exit or a third party is off by default. What these routes mean for you is
+  described in [configuration](configuration.md#blocked-pages). With `polite` it takes the refusal as the answer.
+- **At scale**: if you send many requests to one site, use `polite` or set
   your own `userAgent` with contact details and lower the rates.
 
 ## Prompt injection

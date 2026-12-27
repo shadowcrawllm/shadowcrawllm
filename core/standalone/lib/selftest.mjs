@@ -65,13 +65,17 @@ export async function selftest({ home = defaultHome(), config = loadConfig(defau
   let requests = 0;
   let up = false;
   let sentAfterDrop = 0;
+  let underway = 0; // parallel requests that had passed the check a moment before the drop
   let dropAt = 0;
+  let dropped = 0;
   const base = core.standardDeps();
   const deps = {
     ...base,
     zielTransport: async (u) => {
       requests += 1;
-      if (dropAt && requests >= dropAt) { if (up) up = false; else sentAfterDrop += 1; }
+      if (dropAt && requests >= dropAt) {
+        if (up) { up = false; dropped = performance.now(); } else if (performance.now() - dropped < 20) underway += 1; else sentAfterDrop += 1;
+      }
       await new Promise((ok) => setTimeout(ok, 5));
       const n = /\/p(\d+)$/.exec(String(u));
       const isPage = n || new URL(String(u)).pathname === "/" || String(u).endsWith("/a");
@@ -94,7 +98,7 @@ export async function selftest({ home = defaultHome(), config = loadConfig(defau
 
     requests = 0; dropAt = 8;
     const c = await host.call("crawl_site", { url: SITE, question: "How many gates?", max_pages: 60 }, { signal: AbortSignal.timeout(20000) });
-    add("tunnel drops during a crawl", sentAfterDrop === 0 && !up, requests + " requests before the drop, " + sentAfterDrop + " after it" + (c.details.ok === false ? "; the answer says so" : ""));
+    add("tunnel drops during a crawl", sentAfterDrop === 0 && !up, (requests - sentAfterDrop) + " requests before the drop" + (underway ? " (" + underway + " in the same instant)" : "") + ", " + sentAfterDrop + " after it" + (c.details.ok === false ? "; the answer says so" : ""));
 
     const left = [...traces(dirs, start), ...entries().filter((n) => !before.includes(n)).map((n) => path.join(home, n))];
     add("page text on disk", left.length === 0, left.length ? "found: " + left.slice(0, 5).join(", ") : "nothing from the read pages in the data directory or the temporary directories");

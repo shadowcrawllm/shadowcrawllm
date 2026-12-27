@@ -55,7 +55,7 @@ mkdir -p "$APP_HOME" "$(dirname "$CONFIG")"
 chmod 700 "$APP_HOME"
 export "${ENV}_HOME=$APP_HOME" "${ENV}_CONFIG=$CONFIG"
 if [ ! -f "$CONFIG" ]; then
-  printf '{\n  "egress": "strict",\n  "tools": "split",\n  "englishOutput": true,\n  "polite": true,\n  "engine": {}\n}\n' > "$CONFIG"
+  printf '{\n  "egress": "strict",\n  "tools": "split",\n  "englishOutput": true,\n  "polite": false,\n  "engine": {}\n}\n' > "$CONFIG"
   say "wrote default config $CONFIG (egress strict: nothing leaves without a VPN tunnel)"
 fi
 

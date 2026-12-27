@@ -1,6 +1,6 @@
 {
   "name": "shadowcrawllm",
-  "version": "0.38.0",
+  "version": "0.38.1",
   "description": "ShadowCrawLLM - private web reading for LLMs, VPN or nothing. Evidence cards with verbatim quotes instead of raw page text; MCP server and CLI; nothing leaves without a VPN tunnel.",
   "license": "Apache-2.0",
   "type": "module",

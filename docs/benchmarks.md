@@ -8,7 +8,7 @@ their weak spots.
 
 Setup: 30 public pages with a question each and 4 public documentation sites with a question, 44 + 7 reference facts
 written down before the first run (`bench/cases/`). One run per arm, one after the other in one session, linux/aarch64, all
-traffic through the same VPN. ShadowCrawLLM with its defaults (`polite`, memory-only, ranking models and browser installed);
+traffic through the same VPN. ShadowCrawLLM with the defaults of that version (`polite`, memory-only, ranking models and browser installed);
 each arm in a fresh process. Firecrawl Local 0.1.1 as a local server in a container with Chromium and `FIRECRAWL_CLOUD=off`;
 Crawl4AI 0.9.6 with Playwright Chromium; Jina Reader is the public cloud reader (`r.jina.ai`, no account); "plain" is a single
 GET plus trafilatura, i.e. what most simple fetch tools do.
@@ -44,7 +44,7 @@ then answers correctly), tokens as characters / 4 for every tool, wall time per 
   in four attempts that evening, plain clients rarely), a remark in RFC 9110, the number of floors of the Burj Khalifa and the core
   type of the Raspberry Pi 5.
 - **Speed is not its strength.** Firecrawl Local answers a page seven times faster and crawls six times faster; it does not
-  rank passages, and ShadowCrawLLM's `polite` default allows two parallel requests per host. Firecrawl Local returned no page of one
+  rank passages, and ShadowCrawLLM ran with `polite`, the default of that version: two parallel requests per host. Firecrawl Local returned no page of one
   of the four sites and was refused by one of the 30 pages.
 - With a question it beats Crawl4AI's own question filter (BM25) by 40 to 18 facts. The card without a question is a
   summary aid (title, date, key quotes) and is not meant to contain specific facts.

@@ -149,7 +149,7 @@ async function doctor() {
   }
   add("VPN (" + conf.egress + ")", egressOk, conf.egress === "off" ? OFF_WARNING : e.tunnel ? "tunnel" + (e.exit ? " " + e.exit : "") + (e.via ? " via " + e.via : "") : e.grund);
   add("tools", true, conf.tools + ": " + host.tools.map((x) => x.name).join(", ") + (conf.englishOutput ? " (English output)" : ""));
-  add("polite defaults", true, conf.polite ? "on (robots.txt obeyed for crawls, 2 parallel requests per host)" : "OFF (engine defaults)");
+  add("polite profile", true, conf.polite ? "on (robots.txt obeyed for crawls, 2 parallel requests per host)" : "off (fast adaptive crawls, robots.txt read but not binding)");
   host.close();
   for (const r of rows) process.stdout.write(`${r.ok ? "ok  " : r.required ? "FAIL" : "--  "} ${r.name}: ${r.info}\n`);
   process.stdout.write("data: " + home + "\n");

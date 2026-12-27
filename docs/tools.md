@@ -58,10 +58,10 @@ Read pages of one site (same origin) from a start URL.
 | `include_paths` | string[] | Only paths containing one of these substrings |
 | `exclude_paths` | string[] | Never fetch paths containing one of these |
 | `urls_only` | boolean | Only list the site's URLs (sitemaps, robots.txt, start-page links), read nothing |
-| `options.robots` | boolean | `true`: skip URLs robots.txt disallows (the default with `polite`), `false`: ignore robots.txt |
+| `options.robots` | boolean | `true`: skip URLs robots.txt disallows (as with `polite`), `false`: ignore robots.txt |
 | `options.sitemap` | boolean | Use the sitemap as an extra URL source (default true) |
 | `options.crawl_delay_ms` | integer | Pause between requests, 0-5000 ms |
-| `options.concurrency` | integer | Parallel requests (capped by the per-host limit, 2 with `polite`) |
+| `options.concurrency` | integer | Parallel requests (capped by the per-host limit: 6, 2 with `polite`) |
 | `options.total_cap` | integer | Total token cap over all pages |
 | `options.filter` | string | With `urls_only`: only URLs whose path contains these words |
 | `options.render`, `language`, `session`, `max_age`, `save_data`, `passage_*` | | as in `read_page` |

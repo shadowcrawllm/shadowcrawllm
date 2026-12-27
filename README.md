@@ -11,7 +11,7 @@ account, API key or cloud reader. (Your MCP client and your model see the answer
 It runs as an **MCP server** (Claude Code, Claude Desktop, Cursor, VS Code, Codex, any MCP client) and as a
 **command line tool**.
 
-> Status: first public release. Linux only (x86_64, aarch64).
+> Status: early release, 0.38.1. Linux only (x86_64, aarch64).
 
 ## Why
 
@@ -21,8 +21,8 @@ It runs as an **MCP server** (Claude Code, Claude Desktop, Cursor, VS Code, Code
 | **Verbatim, citable** | Quotes are copied from the page, never paraphrased, each with its URL. |
 | **Fail-closed VPN** | Before *every* connection (page, search, each page of a crawl, each connection of the browser) a local check confirms that traffic leaves through a VPN tunnel; every address must be routed through it, name lookups included. No tunnel, no request. Works with every VPN that brings its own interface: WireGuard, OpenVPN, Tailscale exit nodes and the providers built on them ([privacy](docs/privacy.md#the-vpn-check)). |
 | **Nothing on disk from this tool** | Pages, cards and site indexes live in memory only and are gone when the process ends; the browser's temporary profile lives in memory too (`/dev/shm`). No telemetry. `shadowcrawllm selftest` measures this on your machine. |
-| **No third parties** | No reader service, no account, no API key. Search uses keyless DuckDuckGo HTML results. Extra contacts (archive.org copies, a second search engine) are off unless you turn them on ([privacy](docs/privacy.md#what-leaves-your-machine)). |
-| **Polite by default** | Crawls obey robots.txt, at most 2 parallel requests per host, large crawls start at 2 requests/s per host ([details](docs/privacy.md#how-it-treats-websites)). |
+| **No reader service** | No account, no API key, no service that reads for you. Search uses keyless DuckDuckGo HTML results. When a page is gone or blocks bots, public copies are tried through the same VPN (archive.org, Common Crawl, a search for a replacement); `"polite": true` turns that off ([who is contacted](docs/privacy.md#what-leaves-your-machine)). |
+| **Fast, and it backs off** | Six parallel requests per host; large crawls start at 8 requests/s and rise to at most 96 only while the host answers as quickly as before. `Retry-After` and HTTP 429 are always respected. A careful profile is one switch away: `"polite": true` ([details](docs/privacy.md#how-it-treats-websites)). |
 | **Hard pages** | JavaScript pages are rendered in a headless browser when needed; PDFs and DOCX are read (OCR for scans); Chrome-like TLS so ordinary bot filters don't block a normal page view. |
 | **Sandboxed** | The programs that take apart foreign HTML, PDF and images have no network and cannot read your files. JavaScript pages are rendered only inside the browser's own sandbox. Where the system blocks it, pages are not rendered and `doctor` prints the one command that allows it ([privacy](docs/privacy.md#the-browser-sandbox)). |
 | **Prompt-injection guard** | Page text comes in an envelope with a random marker that says "data, not instructions". Hidden elements that address an AI are removed, and typical English and German instruction phrases are marked. Other wording and languages pass unmarked ([privacy](docs/privacy.md#prompt-injection)). |
@@ -94,8 +94,8 @@ too. A full CLI walk-through: [examples/cli.md](examples/cli.md).
   "egress": "strict",
   "tools": "split",
   "englishOutput": true,
-  "polite": true,
-  "engine": { "cardTokens": 1200, "fallbacks": false }
+  "polite": false,
+  "engine": {}
 }
 ```
 
@@ -107,36 +107,38 @@ too. A full CLI walk-through: [examples/cli.md](examples/cli.md).
 | `tools` | `"split"` | `split` = the five tools, `single` = one tool with every parameter, `both`. |
 | `englishOutput` | `true` | Labels, reasons and hints in English (page text always stays verbatim). |
 | `structuredOutput` | `false` | Send the structured details over MCP, too. Several clients then show the model only the details and drop the text. |
-| `polite` | `true` | robots.txt and low per-host rates for crawls. `false` = the engine's faster defaults. |
+| `polite` | `false` | `true` = the careful profile: robots.txt obeyed, 2 parallel requests per host, large crawls at 2 to 4 requests/s, nobody contacted but the website, the hosts its pages use and the search engine. |
 | `engine` | `{}` | Advanced engine settings (browser, ranking, fallbacks, rate limits, ...): [docs/configuration.md](docs/configuration.md). |
 
-### Optional features (opt-in)
+### The switches
 
-The defaults are careful. These switches make the tool faster or more persistent; all but the first two rows go into
-`"engine": { ... }`. What each one contacts and what to consider first: [docs/configuration.md](docs/configuration.md).
+Everything that needs no setup and no decision of yours is on. These go into `"engine": { ... }`; the full list with what each
+one contacts: [docs/configuration.md](docs/configuration.md).
 
-| You want | Setting | Default |
+| What | Setting | Default |
 |---|---|---|
-| Faster crawls: 6 parallel requests per host; on large crawls the rate adapts to the host, from 8 up to 96 requests/s | `"polite": false` (top level) | `true`: 2 parallel, adapts from 2 up to 4 requests/s |
-| robots.txt used as a hint only (disallowed pages are read last and marked) | `"polite": false` (top level) or `"robots": "use"` | `"obey"` |
-| robots.txt ignored | `"robots": "ignore"` | `"obey"` |
-| Your own limits for crawls | `maxPerHost`, `crawlRate`, `crawlRateMax` | 2, 2, 4 |
-| Archive copy when a site blocks bots, a replacement page on 404, an open equivalent for login pages, Bing when DuckDuckGo fails | `"fallbacks": true` | `false` |
-| Find moved or deleted pages again | `"deadLinkRecovery": true` | `false` |
-| Mullvad: a different exit per website | `"rotateExits": true` | `false` |
-| Mullvad: try a blocked page again through other exits | `"retryOtherExits": 4` (with `rotateExits`) | `0` |
-| Blocked pages: feed, public WordPress API, Common Crawl, equivalent public pages | `"publicRoutes": true` | `false` |
-| Blocked Reddit pages through a public Redlib instance | `"redlib": true` | `false` |
-| Your own SearXNG as a second search source | `"searxngUrl": "http://127.0.0.1:8080"` | off |
-| Your own headers or cookies per host | `"accessFile": "/path/access.json"` | off |
-| Mouse paths and typing like a person in browser `actions` | `"humanLike": true` | `false` |
-| Brave instead of Chromium, WebGL on the real GPU (advanced, manual setup) | `"browserBackend": "brave"`, `"webgl": "gpu"` | `shell`, `software` |
+| robots.txt: read, disallowed pages are read last and marked. `"obey"` skips them, `"ignore"` does not read the file | `robots` | `"use"` |
+| Speed of crawls: parallel requests per host, start rate and highest rate per second of large crawls | `maxPerHost`, `crawlRate`, `crawlRateMax` | `6`, `8`, `96` |
+| Archive copy when a site blocks bots, a replacement on 404, an open equivalent for login pages, Bing when DuckDuckGo fails | `fallbacks` | `true` |
+| Find moved or deleted pages again | `deadLinkRecovery` | `true` |
+| Blocked pages: feed, public WordPress API, Common Crawl, equivalent public pages | `publicRoutes` | `true` |
+| Blocked Reddit pages through a public Redlib instance (a third party sees the request) | `redlib` | `false` |
+| Mullvad: a different exit per website | `rotateExits` | `false` |
+| Mullvad: a refused page again through other exits | `retryOtherExits` (with `rotateExits`) | `0`, try `4` |
+| Your own SearXNG as a second search source | `searxngUrl` | off, needs an address |
+| Your own headers or cookies per host | `accessFile` | off, needs a file |
+| Brave instead of Chromium, WebGL on the real GPU (advanced, manual setup) | `browserBackend`, `webgl` | `"shell"`, `"software"` |
+| Mouse paths and typing like a person in browser `actions` | `humanLike` | `false`: slower, no measured gain |
 
-For example, fast crawls that ignore robots.txt:
+For example, robots.txt not even read, and Reddit through Redlib:
 
 ```json
-{ "polite": false, "engine": { "robots": "ignore" } }
+{ "engine": { "robots": "ignore", "redlib": true } }
 ```
+
+**Back to careful:** `{ "polite": true }`. Single switches still win over it, for example
+`{ "polite": true, "engine": { "fallbacks": true } }`. If you installed 0.38.0, your config file says `"polite": true`; remove that
+line to get the new defaults.
 
 A site that disallows or blocks a request has said no to it. Whether you may go on is your decision and your responsibility.
 
@@ -189,12 +191,24 @@ page), and Jina was better on PDFs and JavaScript apps. Details: [benchmarks](do
 Three audits before the first release, what they found and what is still open: [docs/security.md](docs/security.md). Reports of
 vulnerabilities: [SECURITY.md](SECURITY.md).
 
+## Coming soon
+
+- **An agent (experimental)** that does a task of several steps on one website, such as filling in a search and setting filters, with a
+  language model of your choice. It will be marked as still being refined.
+- **Asking first**: routes over third parties, such as Redlib, are offered in the answer and used only after your yes.
+- **A browser that is already warm** for the first JavaScript page, and thrown away after each use.
+- **More speed**: shorter waiting in the browser, a faster VPN check, and reading more pages without a browser.
+- **Protection against tarpits**: endless generated pages that keep crawlers busy.
+- **A public Docker image.** Until then you build it yourself, see [Docker](#docker).
+
 ## What it does not do (yet)
 
 - **Linux only.** macOS and Windows are not supported (the VPN check reads the Linux routing table).
 - **No logins.** It does not sign in, solve CAPTCHAs or get past paywalls. Sites behind strong bot protection may
-  still refuse it. Optional routes for blocked pages exist, are off by default and are your responsibility
-  ([configuration](docs/configuration.md#blocked-pages-off-by-default)).
+  still refuse it. Other routes for blocked pages are your responsibility
+  ([configuration](docs/configuration.md#blocked-pages)).
+- **Reddit** usually refuses VPN addresses. A `question` about a Reddit page can then return Reddit's check page ("Prove your humanity")
+  as if it were the answer; the next version reports it as blocked. `"redlib": true` helps for reads without a question.
 - **Crawl-delay** from robots.txt is reported, not waited for (the per-host rate limit applies instead). Single page
   reads (`read_page`, `search_web`) do not consult robots.txt, like a browser.
 - **Search** depends on DuckDuckGo's HTML results; when DuckDuckGo blocks or returns nothing, search fails unless you

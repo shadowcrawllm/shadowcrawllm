@@ -2,11 +2,9 @@
   "egress": "strict",
   "tools": "split",
   "englishOutput": true,
-  "polite": true,
+  "polite": false,
   "engine": {
     "cardTokens": 1200,
-    "fallbacks": false,
-    "deadLinkRecovery": false,
     "questionRanking": "e5"
   }
 }

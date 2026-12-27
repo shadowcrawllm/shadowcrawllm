@@ -266,7 +266,7 @@ test("H1 host: no tunnel -> refusal card without contacting the target (fail-clo
 
 test("H2 config: defaults, old names, host-owned keys ignored, bad values and broken JSON rejected", () => {
   const d = tmp(); const f = path.join(d, "c.json");
-  assert.deepEqual(loadConfig(path.join(d, "missing.json")), { egress: "strict", tools: "split", englishOutput: true, polite: true, structuredOutput: false, engine: {} });
+  assert.deepEqual(loadConfig(path.join(d, "missing.json")), { egress: "strict", tools: "split", englishOutput: true, polite: false, structuredOutput: false, engine: {} });
   fs.writeFileSync(f, JSON.stringify({ egress: "route", core: { direktErlaubt: false, agents: ["x"], budgetTokens: 900 } }));
   const warns = [];
   assert.deepEqual(loadConfig(f, { warn: (m) => warns.push(m) }).engine, { budgetTokens: 900 });
@@ -278,14 +278,16 @@ test("H2 config: defaults, old names, host-owned keys ignored, bad values and br
   assert.throws(() => loadConfig(f), /config/);
 });
 
-test("H3 polite defaults: robots obeyed, low per-host rates; polite:false and engine keys override", () => {
-  const on = engineConfig(normalizeConfig({}), "/h");
-  for (const [k, v] of Object.entries(POLITE)) assert.equal(on[k], v, k);
-  assert.equal(on.nurArbeitsspeicher, true);
-  assert.equal(on.pdfAnhaenge, false);
-  assert.equal(on.egressPruefung, true);
-  const off = engineConfig(normalizeConfig({ polite: false }), "/h");
-  for (const k of Object.keys(POLITE)) assert.equal(off[k], undefined, k);
+test("H3 full reach by default, \"polite\" is the careful profile; engine keys win over both; safety settings stay in either", () => {
+  const full = core.resolveConfig(engineConfig(normalizeConfig({}), "/h"), () => {});
+  assert.deepEqual([full.robots, full.parallelProHost, full.tiefRate, full.tiefRateMax], ["nutzen", 6, 8, 96]);
+  assert.deepEqual([full.ausweichen, full.archivKopien, full.ersatzSuche, full.sperrAusweg, full.sucheBingAusweich, full.totAusweg, full.offeneWege, full.crawlNachfragen, full.kopfOhneGeste], Array(9).fill(true));
+  assert.deepEqual([full.sperrStationen, full.redlib, full.ausgangWechsel, full.verbindungenHaltenMs, full.browserMenschlich, full.tagesKekse], [0, false, false, 0, false, false]);
+  const polite = engineConfig(normalizeConfig({ polite: true }), "/h");
+  for (const [k, v] of Object.entries(POLITE)) assert.equal(polite[k], v, k);
+  assert.equal(core.resolveConfig(polite, () => {}).archivKopien, false);
+  assert.equal(engineConfig(normalizeConfig({ polite: true, engine: { fallbacks: true } }), "/h").ausweichen, true);
+  for (const c of [full, polite]) assert.deepEqual([c.nurArbeitsspeicher, c.pdfAnhaenge, c.egressPruefung, c.browserSandbox], [true, false, true, "an"]);
   assert.equal(engineConfig(normalizeConfig({ engine: { robots: "nutzen" } }), "/h").robots, "nutzen");
   assert.equal(engineConfig(normalizeConfig({ egress: "off" }), "/h").egressPruefung, false);
   const en = engineConfig(normalizeConfig({ engine: { robots: "use", maxPerHost: 4, exitCountry: "any", cardTokens: 800 } }), "/h");
@@ -324,7 +326,7 @@ test("H6 engine messages outside the answer are English", () => {
   assert.equal(englishMessage("gx-webfetch: Chromium-Sandbox nicht verfuegbar (AppArmor/Namensraeume) - Rendern ohne Sandbox"), CMD + ": Chromium sandbox unavailable (AppArmor/namespaces) - rendering without sandbox");
 });
 
-test("H7 polite small crawl reads robots.txt and skips disallowed paths; polite:false does not read it", async () => {
+test("H7 a small crawl reads robots.txt: disallowed paths are skipped with polite, read last without", async () => {
   for (const polite of [true, false]) {
     const urls = [];
     const fetchHtml = async (u) => {
@@ -336,8 +338,9 @@ test("H7 polite small crawl reads robots.txt and skips disallowed paths; polite:
     const h = await createHost({ home: tmp(), config: { polite }, deps, warn: () => {} });
     await h.call("crawl_site", { url: "http://site.test/" });
     h.close();
-    assert.equal(urls.includes("/robots.txt"), polite, "robots.txt read only when polite");
-    if (polite) assert.ok(!urls.includes("/intern/x.html"), "disallowed path not fetched");
+    assert.ok(urls.includes("/robots.txt"));
+    assert.equal(urls.includes("/intern/x.html"), !polite);
+    if (!polite) assert.ok(urls.indexOf("/intern/x.html") > urls.indexOf("/a.html"), "disallowed path last");
   }
 });
 
@@ -643,9 +646,9 @@ test("T1 temporary files: private directory in memory, leftovers of dead process
   assert.equal(fs.statSync(s.dir).mode & 0o777, 0o700);
 });
 
-test("O1 optional routes for blocked pages: off by default, English names", () => {
+test("O1 routes that need the user's decision are off by default; English names", () => {
   const off = core.resolveConfig(engineConfig(normalizeConfig({}), "/h"));
-  assert.deepEqual([off.sperrStationen, off.offeneWege, off.redlib, off.ausweichen], [0, false, false, false]);
-  const on = core.resolveConfig(engineConfig(normalizeConfig({ engine: { retryOtherExits: 3, publicRoutes: true, redlib: true, redlibInstances: ["https://r.example"] } }), "/h"));
-  assert.deepEqual([on.sperrStationen, on.offeneWege, on.redlib, [...on.redlibInstanzen]], [3, true, true, ["https://r.example"]]);
+  assert.deepEqual([off.sperrStationen, off.redlib], [0, false]);
+  const on = core.resolveConfig(engineConfig(normalizeConfig({ engine: { retryOtherExits: 3, publicRoutes: false, redlib: true, redlibInstances: ["https://r.example"] } }), "/h"));
+  assert.deepEqual([on.sperrStationen, on.offeneWege, on.redlib, [...on.redlibInstanzen]], [3, false, true, ["https://r.example"]]);
 });

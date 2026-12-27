@@ -13,7 +13,7 @@ import { privateTmp } from "./scratch.mjs";
 export const TOOL_SETS = Object.freeze(["split", "single", "both"]);
 export const SINGLE_TOOL = CMD;
 
-export const POLITE = Object.freeze({ robots: "beachten", parallelProHost: 2, tiefRate: 2, tiefRateMax: 4 });
+export const POLITE = Object.freeze({ robots: "beachten", parallelProHost: 2, tiefRate: 2, tiefRateMax: 4, ausweichen: false, totAusweg: false, offeneWege: false, crawlNachfragen: false });
 export const STANDALONE_DEFAULTS = Object.freeze({
   transport: "chrome",
   browserSteuerung: "patchright",
@@ -22,7 +22,12 @@ export const STANDALONE_DEFAULTS = Object.freeze({
   browserSandbox: "an",
   frageAusfuehrlich: true,
   suchePruefung: true,
-  ...POLITE,
+  robots: "nutzen",
+  ausweichen: true,
+  totAusweg: true,
+  offeneWege: true,
+  crawlNachfragen: true,
+  kopfOhneGeste: true,
 });
 
 /** Keys the host owns; a config file cannot set them in "engine". */
@@ -143,7 +148,7 @@ export function normalizeConfig(raw = {}, { warn = () => {} } = {}) {
   const engine = engineKeys(src || {});
   for (const k of HOST_KEYS) if (Object.hasOwn(engine, k)) { warn("config: engine." + k + " is set by " + CMD + " and ignored"); delete engine[k]; }
   if (engine.browserSandbox !== undefined && !["an", "aus"].includes(engine.browserSandbox)) throw new Error("config: engine.browserSandbox must be \"required\" or \"off\"");
-  return { egress, ...(tunnelInterfaces.length ? { tunnelInterfaces } : {}), ...(dnsCheck === "warn" ? { dnsCheck } : {}), tools, englishOutput: bool("englishOutput", true), polite: bool("polite", true), structuredOutput: bool("structuredOutput", false), engine };
+  return { egress, ...(tunnelInterfaces.length ? { tunnelInterfaces } : {}), ...(dnsCheck === "warn" ? { dnsCheck } : {}), tools, englishOutput: bool("englishOutput", true), polite: bool("polite", false), structuredOutput: bool("structuredOutput", false), engine };
 }
 
 /** The browser this release ships with (install.sh --with-browser): version, date of the stable release, builds. */
@@ -173,10 +178,9 @@ function fontsPresent(dirs = ["/usr/share/fonts", "/usr/local/share/fonts"]) {
   return false;
 }
 
-/** Engine config from the host config: engine defaults < host defaults < (polite off) < user "engine" < host keys. */
+/** Engine config from the host config: engine defaults < host defaults < (polite) < user "engine" < host keys. */
 export function engineConfig(conf, home, { fonts = [] } = {}) {
-  const base = { ...STANDALONE_DEFAULTS, schriften: [...fonts] }; // rendered pages see these fonts, not the ones installed on this machine
-  if (conf.polite === false) for (const k of Object.keys(POLITE)) delete base[k];
+  const base = { ...STANDALONE_DEFAULTS, ...(conf.polite ? POLITE : {}), schriften: [...fonts] }; // rendered pages see these fonts, not the ones installed on this machine
   return {
     ...base,
     ...conf.engine,
@@ -295,7 +299,7 @@ export async function createHost(opts = {}) {
   // search requests carry the same Chrome TLS handshake as page requests (engine default: Node's own)
   // abbruch: the engine honours the caller's abort signal and reports progress; extraktMerken: a page that ran into the extractor's
   // time limit fails at once for the next 5 minutes instead of costing the full time again
-  const deps = { ...base, stateDir: home, suchTransport: "chrome", abbruch: true, kleinerCrawlGross: conf.polite, extraktMerken: true, extrahiereDokument: cappedDocument(base.extrahiereDokument || core.standardExtrahiereDokument), ...(egress ? { egress } : {}) };
+  const deps = { ...base, stateDir: home, suchTransport: "chrome", abbruch: true, kleinerCrawlGross: true, extraktMerken: true, extrahiereDokument: cappedDocument(base.extrahiereDokument || core.standardExtrahiereDokument), ...(egress ? { egress } : {}) };
   if (conf.egress === "off") warn(OFF_WARNING);
   if (cfg.browserSandbox === "aus") warn(SANDBOX_WARNING);
   const w = core.createWeblese(cfg, deps);
