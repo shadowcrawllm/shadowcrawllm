@@ -1,0 +1,10 @@
+{
+  "name": "gx-webfetch-steuerung",
+  "version": "1.0.0",
+  "description": "Steuerbibliothek von gx-webfetch (M16, browserSteuerung patchright): patchright-core, ein Playwright-Abkoemmling ohne Runtime.enable. Wird per npm ci in eine eigene Ablage installiert (Standard ~/.local/share/shadowcrawllm/steuerung/, GX_WEBFETCH_STEUERUNG), nie ins Plugin.",
+  "private": true,
+  "license": "Apache-2.0",
+  "dependencies": {
+    "patchright-core": "1.66.1"
+  }
+}

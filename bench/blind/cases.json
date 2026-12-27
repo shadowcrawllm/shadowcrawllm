@@ -1,0 +1,1202 @@
+[
+ {
+  "id": "b-001",
+  "category": "encyclopedia",
+  "url": "https://en.wikipedia.org/wiki/Mount_Kilimanjaro",
+  "question": "How high is Mount Kilimanjaro and in which country is it?"
+ },
+ {
+  "id": "b-002",
+  "category": "encyclopedia",
+  "url": "https://en.wikipedia.org/wiki/Danube",
+  "question": "How long is the Danube and into which sea does it flow?"
+ },
+ {
+  "id": "b-003",
+  "category": "encyclopedia",
+  "url": "https://en.wikipedia.org/wiki/Marie_Curie",
+  "question": "Which Nobel Prizes did Marie Curie win and in which years?"
+ },
+ {
+  "id": "b-004",
+  "category": "encyclopedia",
+  "url": "https://en.wikipedia.org/wiki/Great_Barrier_Reef",
+  "question": "How large is the Great Barrier Reef and what threatens it?"
+ },
+ {
+  "id": "b-005",
+  "category": "encyclopedia",
+  "url": "https://en.wikipedia.org/wiki/Penicillin",
+  "question": "Who discovered penicillin and when?"
+ },
+ {
+  "id": "b-006",
+  "category": "encyclopedia",
+  "url": "https://en.wikipedia.org/wiki/Transistor",
+  "question": "Who invented the transistor and in which year?"
+ },
+ {
+  "id": "b-007",
+  "category": "encyclopedia",
+  "url": "https://en.wikipedia.org/wiki/Saturn",
+  "question": "How many confirmed moons does Saturn have and which is the largest?"
+ },
+ {
+  "id": "b-008",
+  "category": "encyclopedia",
+  "url": "https://en.wikipedia.org/wiki/Byzantine_Empire",
+  "question": "When did the Byzantine Empire end and what event marked its end?"
+ },
+ {
+  "id": "b-009",
+  "category": "encyclopedia",
+  "url": "https://en.wikipedia.org/wiki/Photosynthesis",
+  "question": "What are the inputs and outputs of photosynthesis?"
+ },
+ {
+  "id": "b-010",
+  "category": "encyclopedia",
+  "url": "https://en.wikipedia.org/wiki/Linux_kernel",
+  "question": "Who started the Linux kernel and in which year was it first released?"
+ },
+ {
+  "id": "b-011",
+  "category": "encyclopedia",
+  "url": "https://en.wikipedia.org/wiki/Euro",
+  "question": "When was the euro introduced as cash and how many countries use it?"
+ },
+ {
+  "id": "b-012",
+  "category": "encyclopedia",
+  "url": "https://en.wikipedia.org/wiki/Antarctica",
+  "question": "What is the lowest temperature recorded in Antarctica?"
+ },
+ {
+  "id": "b-013",
+  "category": "encyclopedia",
+  "url": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope",
+  "question": "When was the Hubble Space Telescope launched and how many servicing missions were there?"
+ },
+ {
+  "id": "b-014",
+  "category": "encyclopedia",
+  "url": "https://en.wikipedia.org/wiki/Amazon_River",
+  "question": "How long is the Amazon River and what is its average discharge?"
+ },
+ {
+  "id": "b-015",
+  "category": "encyclopedia",
+  "url": "https://en.wikipedia.org/wiki/Enigma_machine",
+  "question": "Who led the codebreaking of Enigma at Bletchley Park?"
+ },
+ {
+  "id": "b-016",
+  "category": "encyclopedia",
+  "url": "https://en.wikipedia.org/wiki/Hadron_collider",
+  "question": "What is the circumference of the Large Hadron Collider?"
+ },
+ {
+  "id": "b-017",
+  "category": "encyclopedia",
+  "url": "https://en.wikipedia.org/wiki/Coffee",
+  "question": "Which countries are the largest coffee producers?"
+ },
+ {
+  "id": "b-018",
+  "category": "encyclopedia",
+  "url": "https://en.wikipedia.org/wiki/Tokyo",
+  "question": "What is the population of the Tokyo metropolis?"
+ },
+ {
+  "id": "b-019",
+  "category": "encyclopedia",
+  "url": "https://en.wikipedia.org/wiki/Insulin",
+  "question": "When was insulin first used to treat a patient and by whom?"
+ },
+ {
+  "id": "b-020",
+  "category": "encyclopedia",
+  "url": "https://en.wikipedia.org/wiki/Rosetta_Stone",
+  "question": "Where is the Rosetta Stone kept and in which scripts is it written?"
+ },
+ {
+  "id": "b-021",
+  "category": "encyclopedia-de",
+  "url": "https://de.wikipedia.org/wiki/Zugspitze",
+  "question": "Wie hoch ist die Zugspitze und wann wurde sie erstmals bestiegen?"
+ },
+ {
+  "id": "b-022",
+  "category": "encyclopedia-de",
+  "url": "https://de.wikipedia.org/wiki/Kölner_Dom",
+  "question": "Wann wurde der Kölner Dom fertiggestellt und wie hoch sind die Türme?"
+ },
+ {
+  "id": "b-023",
+  "category": "encyclopedia-de",
+  "url": "https://de.wikipedia.org/wiki/Bodensee",
+  "question": "Welche Fläche hat der Bodensee und welche Länder grenzen an ihn?"
+ },
+ {
+  "id": "b-024",
+  "category": "encyclopedia-de",
+  "url": "https://de.wikipedia.org/wiki/Grundgesetz_für_die_Bundesrepublik_Deutschland",
+  "question": "Wann trat das Grundgesetz in Kraft?"
+ },
+ {
+  "id": "b-025",
+  "category": "encyclopedia-de",
+  "url": "https://de.wikipedia.org/wiki/Deutsche_Bahn",
+  "question": "Wie viele Mitarbeiter hat die Deutsche Bahn?"
+ },
+ {
+  "id": "b-026",
+  "category": "encyclopedia",
+  "url": "https://www.britannica.com/place/Mount-Everest",
+  "question": "How high is Mount Everest according to the article?"
+ },
+ {
+  "id": "b-027",
+  "category": "encyclopedia",
+  "url": "https://www.britannica.com/biography/Ada-Lovelace",
+  "question": "Why is Ada Lovelace considered a pioneer of computing?"
+ },
+ {
+  "id": "b-028",
+  "category": "encyclopedia",
+  "url": "https://plato.stanford.edu/entries/turing-machine/",
+  "question": "What is a Turing machine according to the entry?"
+ },
+ {
+  "id": "b-029",
+  "category": "encyclopedia",
+  "url": "https://www.ncbi.nlm.nih.gov/books/NBK279396/",
+  "question": "What is the topic of this NCBI book chapter and its key points?"
+ },
+ {
+  "id": "b-030",
+  "category": "encyclopedia",
+  "url": "https://simple.wikipedia.org/wiki/Moon",
+  "question": "How far is the Moon from Earth?"
+ },
+ {
+  "id": "b-031",
+  "category": "docs",
+  "url": "https://docs.python.org/3/library/asyncio-task.html",
+  "question": "How do you run several coroutines concurrently and wait for all of them?"
+ },
+ {
+  "id": "b-032",
+  "category": "docs",
+  "url": "https://docs.python.org/3/whatsnew/3.13.html",
+  "question": "What are the main new features of Python 3.13?"
+ },
+ {
+  "id": "b-033",
+  "category": "docs",
+  "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout",
+  "question": "How do you define a grid with three equal columns?"
+ },
+ {
+  "id": "b-034",
+  "category": "docs",
+  "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy",
+  "question": "What does the Content-Security-Policy header do and name two directives."
+ },
+ {
+  "id": "b-035",
+  "category": "docs",
+  "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
+  "question": "How do you send a JSON POST request with fetch?"
+ },
+ {
+  "id": "b-036",
+  "category": "docs",
+  "url": "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html",
+  "question": "What are the three ownership rules in Rust?"
+ },
+ {
+  "id": "b-037",
+  "category": "docs",
+  "url": "https://go.dev/doc/effective_go",
+  "question": "How does Go recommend naming getters?"
+ },
+ {
+  "id": "b-038",
+  "category": "docs",
+  "url": "https://kubernetes.io/docs/concepts/workloads/pods/",
+  "question": "What is a Pod in Kubernetes?"
+ },
+ {
+  "id": "b-039",
+  "category": "docs",
+  "url": "https://kubernetes.io/docs/concepts/services-networking/service/",
+  "question": "What Service types does Kubernetes offer?"
+ },
+ {
+  "id": "b-040",
+  "category": "docs",
+  "url": "https://docs.docker.com/build/building/multi-stage/",
+  "question": "Why use multi-stage builds and how do you copy from an earlier stage?"
+ },
+ {
+  "id": "b-041",
+  "category": "docs",
+  "url": "https://www.postgresql.org/docs/current/indexes-types.html",
+  "question": "Which index types does PostgreSQL support?"
+ },
+ {
+  "id": "b-042",
+  "category": "docs",
+  "url": "https://www.postgresql.org/docs/current/sql-createtable.html",
+  "question": "How do you declare a column that is generated always as identity?"
+ },
+ {
+  "id": "b-043",
+  "category": "docs",
+  "url": "https://sqlite.org/wal.html",
+  "question": "What are the advantages of WAL mode in SQLite?"
+ },
+ {
+  "id": "b-044",
+  "category": "docs",
+  "url": "https://nginx.org/en/docs/http/ngx_http_proxy_module.html",
+  "question": "What does proxy_pass do and what is its default for proxy_http_version?"
+ },
+ {
+  "id": "b-045",
+  "category": "docs",
+  "url": "https://git-scm.com/docs/git-rebase",
+  "question": "What does git rebase --onto do?"
+ },
+ {
+  "id": "b-046",
+  "category": "docs",
+  "url": "https://react.dev/reference/react/useEffect",
+  "question": "When does useEffect run and how do you clean up?"
+ },
+ {
+  "id": "b-047",
+  "category": "docs",
+  "url": "https://vuejs.org/guide/essentials/reactivity-fundamentals.html",
+  "question": "What is the difference between ref and reactive in Vue?"
+ },
+ {
+  "id": "b-048",
+  "category": "docs",
+  "url": "https://nodejs.org/api/fs.html",
+  "question": "How do you read a file asynchronously with promises in Node.js?"
+ },
+ {
+  "id": "b-049",
+  "category": "docs",
+  "url": "https://www.typescriptlang.org/docs/handbook/2/generics.html",
+  "question": "How do you constrain a generic type parameter?"
+ },
+ {
+  "id": "b-050",
+  "category": "docs",
+  "url": "https://fastapi.tiangolo.com/tutorial/body/",
+  "question": "How do you declare a request body with Pydantic in FastAPI?"
+ },
+ {
+  "id": "b-051",
+  "category": "docs",
+  "url": "https://docs.djangoproject.com/en/stable/topics/db/queries/",
+  "question": "How do you filter a queryset with OR conditions in Django?"
+ },
+ {
+  "id": "b-052",
+  "category": "docs",
+  "url": "https://pandas.pydata.org/docs/user_guide/merging.html",
+  "question": "What is the difference between merge and concat in pandas?"
+ },
+ {
+  "id": "b-053",
+  "category": "docs",
+  "url": "https://numpy.org/doc/stable/user/basics.broadcasting.html",
+  "question": "What are the broadcasting rules in NumPy?"
+ },
+ {
+  "id": "b-054",
+  "category": "docs",
+  "url": "https://pytorch.org/docs/stable/notes/cuda.html",
+  "question": "How do you check whether CUDA is available in PyTorch?"
+ },
+ {
+  "id": "b-055",
+  "category": "docs",
+  "url": "https://redis.io/docs/latest/develop/data-types/streams/",
+  "question": "What is a Redis stream and which command adds an entry?"
+ },
+ {
+  "id": "b-056",
+  "category": "docs",
+  "url": "https://www.terraform.io/language/state",
+  "question": "Why does Terraform keep state?"
+ },
+ {
+  "id": "b-057",
+  "category": "docs",
+  "url": "https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions",
+  "question": "How do you run a job only on pushes to main?"
+ },
+ {
+  "id": "b-058",
+  "category": "docs",
+  "url": "https://code.visualstudio.com/docs/editor/debugging",
+  "question": "How do you create a launch configuration in VS Code?"
+ },
+ {
+  "id": "b-059",
+  "category": "docs",
+  "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/async",
+  "question": "What does the async keyword do in C#?"
+ },
+ {
+  "id": "b-060",
+  "category": "docs",
+  "url": "https://cloud.google.com/storage/docs/storage-classes",
+  "question": "Which storage classes does Cloud Storage offer?"
+ },
+ {
+  "id": "b-061",
+  "category": "docs",
+  "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html",
+  "question": "What happens when you delete an object in a versioned S3 bucket?"
+ },
+ {
+  "id": "b-062",
+  "category": "docs",
+  "url": "https://www.rfc-editor.org/rfc/rfc8446",
+  "question": "Which handshake modes does TLS 1.3 support?"
+ },
+ {
+  "id": "b-063",
+  "category": "docs",
+  "url": "https://www.rfc-editor.org/rfc/rfc9114",
+  "question": "What does RFC 9114 specify?"
+ },
+ {
+  "id": "b-064",
+  "category": "docs",
+  "url": "https://datatracker.ietf.org/doc/html/rfc6749",
+  "question": "Which grant types does OAuth 2.0 define?"
+ },
+ {
+  "id": "b-065",
+  "category": "docs",
+  "url": "https://semver.org/",
+  "question": "When should you increase the major version?"
+ },
+ {
+  "id": "b-066",
+  "category": "shop",
+  "url": "https://www.ebay.com/b/Laptops-Netbooks/175672/bn_1648276",
+  "question": "What kinds of laptops are listed and what price range is shown?"
+ },
+ {
+  "id": "b-067",
+  "category": "shop",
+  "url": "https://www.ebay.de/b/Fahrrader/177831/bn_1938018",
+  "question": "Welche Fahrräder werden angeboten und zu welchen Preisen?"
+ },
+ {
+  "id": "b-068",
+  "category": "shop",
+  "url": "https://www.etsy.com/c/jewelry/necklaces",
+  "question": "What types of necklaces are shown and at what prices?"
+ },
+ {
+  "id": "b-069",
+  "category": "shop",
+  "url": "https://www.amazon.com/dp/B0BSHF7WHW",
+  "question": "What product is this and what does it cost?"
+ },
+ {
+  "id": "b-070",
+  "category": "shop",
+  "url": "https://www.amazon.de/dp/B0CHX2F5QT",
+  "question": "Welches Produkt ist das und was kostet es?"
+ },
+ {
+  "id": "b-071",
+  "category": "shop",
+  "url": "https://www.mobile.de/",
+  "question": "What can you search for on this site and which filters are offered?"
+ },
+ {
+  "id": "b-072",
+  "category": "shop",
+  "url": "https://www.autoscout24.de/lst/volkswagen/golf",
+  "question": "Welche VW Golf werden angeboten und zu welchen Preisen?"
+ },
+ {
+  "id": "b-073",
+  "category": "shop",
+  "url": "https://www.ikea.com/us/en/p/billy-bookcase-white-00263850/",
+  "question": "What are the dimensions and the price of the BILLY bookcase?"
+ },
+ {
+  "id": "b-074",
+  "category": "shop",
+  "url": "https://www.ikea.com/de/de/p/kallax-regal-weiss-80275887/",
+  "question": "Welche Maße und welchen Preis hat das KALLAX-Regal?"
+ },
+ {
+  "id": "b-075",
+  "category": "shop",
+  "url": "https://www.bestbuy.com/site/searchpage.jsp?st=oled+tv",
+  "question": "Which OLED TVs are listed and at what prices?"
+ },
+ {
+  "id": "b-076",
+  "category": "shop",
+  "url": "https://www.walmart.com/browse/electronics/3944",
+  "question": "Which product categories are shown in electronics?"
+ },
+ {
+  "id": "b-077",
+  "category": "shop",
+  "url": "https://www.zalando.de/herrenschuhe/",
+  "question": "Welche Schuharten und Marken werden gezeigt?"
+ },
+ {
+  "id": "b-078",
+  "category": "shop",
+  "url": "https://www.otto.de/technik/smartphone/",
+  "question": "Welche Smartphones werden angeboten und zu welchen Preisen?"
+ },
+ {
+  "id": "b-079",
+  "category": "shop",
+  "url": "https://www.mediamarkt.de/de/category/notebooks-2.html",
+  "question": "Welche Notebooks werden angeboten und zu welchen Preisen?"
+ },
+ {
+  "id": "b-080",
+  "category": "shop",
+  "url": "https://www.idealo.de/preisvergleich/ProductCategory/3751.html",
+  "question": "Welche Produkte werden verglichen und welche Preisspanne gibt es?"
+ },
+ {
+  "id": "b-081",
+  "category": "shop",
+  "url": "https://geizhals.de/?cat=hvent",
+  "question": "Welche Produkte werden gezeigt und welche Preise haben sie?"
+ },
+ {
+  "id": "b-082",
+  "category": "shop",
+  "url": "https://www.kleinanzeigen.de/s-fahrraeder/c217",
+  "question": "Welche Fahrräder werden inseriert und zu welchen Preisen?"
+ },
+ {
+  "id": "b-083",
+  "category": "shop",
+  "url": "https://www.immobilienscout24.de/",
+  "question": "Was kann man auf dieser Seite suchen?"
+ },
+ {
+  "id": "b-084",
+  "category": "shop",
+  "url": "https://www.booking.com/city/de/berlin.html",
+  "question": "What does the page say about hotels in Berlin and their prices?"
+ },
+ {
+  "id": "b-085",
+  "category": "shop",
+  "url": "https://www.airbnb.com/berlin-germany/stays",
+  "question": "What kinds of stays in Berlin are shown and at what prices?"
+ },
+ {
+  "id": "b-086",
+  "category": "shop",
+  "url": "https://www.aliexpress.com/category/702/laptops.html",
+  "question": "Which laptops are listed and at what prices?"
+ },
+ {
+  "id": "b-087",
+  "category": "shop",
+  "url": "https://www.newegg.com/p/pl?d=rtx+4070",
+  "question": "Which RTX 4070 cards are listed and at what prices?"
+ },
+ {
+  "id": "b-088",
+  "category": "shop",
+  "url": "https://www.bol.com/nl/nl/l/laptops/4770/",
+  "question": "Welke laptops worden aangeboden en voor welke prijzen?"
+ },
+ {
+  "id": "b-089",
+  "category": "shop",
+  "url": "https://www.decathlon.de/browse/c0-alle-sportarten-a-z/c1-fahrrad-welt/_/N-1o9zrkv",
+  "question": "Welche Fahrräder werden angeboten?"
+ },
+ {
+  "id": "b-090",
+  "category": "shop",
+  "url": "https://www.lidl.de/c/angebote/a10006065",
+  "question": "Welche Angebote werden gezeigt?"
+ },
+ {
+  "id": "b-091",
+  "category": "shop",
+  "url": "https://www.apple.com/shop/buy-iphone/iphone-16",
+  "question": "Which iPhone 16 models are offered and what do they cost?"
+ },
+ {
+  "id": "b-092",
+  "category": "shop",
+  "url": "https://store.google.com/us/product/pixel_9",
+  "question": "What does the Pixel 9 cost and what are its key specs?"
+ },
+ {
+  "id": "b-093",
+  "category": "shop",
+  "url": "https://www.samsung.com/us/smartphones/galaxy-s24/buy/",
+  "question": "What does the Galaxy S24 cost?"
+ },
+ {
+  "id": "b-094",
+  "category": "shop",
+  "url": "https://www.raspberrypi.com/products/raspberry-pi-400/",
+  "question": "What is the Raspberry Pi 400 and which processor does it use?"
+ },
+ {
+  "id": "b-095",
+  "category": "shop",
+  "url": "https://www.thomann.de/de/e-gitarren.html",
+  "question": "Welche E-Gitarren werden angeboten und zu welchen Preisen?"
+ },
+ {
+  "id": "b-096",
+  "category": "shop",
+  "url": "https://www.chewy.com/b/dry-food-294",
+  "question": "Which dry dog foods are listed?"
+ },
+ {
+  "id": "b-097",
+  "category": "shop",
+  "url": "https://www.target.com/c/tvs-home-theater-electronics/-/N-5xtdj",
+  "question": "Which TVs are listed and at what prices?"
+ },
+ {
+  "id": "b-098",
+  "category": "shop",
+  "url": "https://www.costco.com/laptops.html",
+  "question": "Which laptops are listed and at what prices?"
+ },
+ {
+  "id": "b-099",
+  "category": "shop",
+  "url": "https://www.homedepot.com/b/Tools-Power-Tools-Drills/N-5yc1vZc27f",
+  "question": "Which drills are listed and at what prices?"
+ },
+ {
+  "id": "b-100",
+  "category": "shop",
+  "url": "https://www.wayfair.com/furniture/sb0/sofas-c413892.html",
+  "question": "Which sofas are listed and at what prices?"
+ },
+ {
+  "id": "b-101",
+  "category": "news",
+  "url": "https://www.bbc.com/news/technology",
+  "question": "What are the main technology stories on this page?"
+ },
+ {
+  "id": "b-102",
+  "category": "news",
+  "url": "https://www.reuters.com/technology/",
+  "question": "What are the main technology stories on this page?"
+ },
+ {
+  "id": "b-103",
+  "category": "news",
+  "url": "https://apnews.com/hub/science",
+  "question": "What are the main science stories on this page?"
+ },
+ {
+  "id": "b-104",
+  "category": "news",
+  "url": "https://www.theguardian.com/science",
+  "question": "What are the main science stories on this page?"
+ },
+ {
+  "id": "b-105",
+  "category": "news",
+  "url": "https://arstechnica.com/",
+  "question": "What are the main stories on the front page?"
+ },
+ {
+  "id": "b-106",
+  "category": "news",
+  "url": "https://www.theverge.com/tech",
+  "question": "What are the main tech stories on this page?"
+ },
+ {
+  "id": "b-107",
+  "category": "news",
+  "url": "https://www.wired.com/category/science/",
+  "question": "What are the main science stories on this page?"
+ },
+ {
+  "id": "b-108",
+  "category": "news",
+  "url": "https://www.heise.de/",
+  "question": "Was sind die wichtigsten Meldungen auf der Startseite?"
+ },
+ {
+  "id": "b-109",
+  "category": "news",
+  "url": "https://www.golem.de/",
+  "question": "Was sind die wichtigsten Meldungen auf der Startseite?"
+ },
+ {
+  "id": "b-110",
+  "category": "news",
+  "url": "https://www.spiegel.de/wissenschaft/",
+  "question": "Was sind die wichtigsten Wissenschaftsmeldungen?"
+ },
+ {
+  "id": "b-111",
+  "category": "news",
+  "url": "https://www.tagesschau.de/wirtschaft",
+  "question": "Was sind die wichtigsten Wirtschaftsmeldungen?"
+ },
+ {
+  "id": "b-112",
+  "category": "news",
+  "url": "https://www.zeit.de/digital/index",
+  "question": "Was sind die wichtigsten Digital-Meldungen?"
+ },
+ {
+  "id": "b-113",
+  "category": "news",
+  "url": "https://www.nytimes.com/section/technology",
+  "question": "What are the main technology stories on this page?"
+ },
+ {
+  "id": "b-114",
+  "category": "news",
+  "url": "https://www.washingtonpost.com/technology/",
+  "question": "What are the main technology stories on this page?"
+ },
+ {
+  "id": "b-115",
+  "category": "news",
+  "url": "https://www.economist.com/science-and-technology",
+  "question": "What are the main science and technology articles?"
+ },
+ {
+  "id": "b-116",
+  "category": "news",
+  "url": "https://www.ft.com/technology",
+  "question": "What are the main technology stories on this page?"
+ },
+ {
+  "id": "b-117",
+  "category": "news",
+  "url": "https://www.lemonde.fr/pixels/",
+  "question": "Quels sont les principaux articles de cette rubrique ?"
+ },
+ {
+  "id": "b-118",
+  "category": "news",
+  "url": "https://elpais.com/tecnologia/",
+  "question": "¿Cuáles son las principales noticias de tecnología?"
+ },
+ {
+  "id": "b-119",
+  "category": "news",
+  "url": "https://news.ycombinator.com/",
+  "question": "What are the top stories and how many points do they have?"
+ },
+ {
+  "id": "b-120",
+  "category": "news",
+  "url": "https://www.nature.com/news",
+  "question": "What are the main news items on this page?"
+ },
+ {
+  "id": "b-121",
+  "category": "news",
+  "url": "https://www.science.org/news",
+  "question": "What are the main news items on this page?"
+ },
+ {
+  "id": "b-122",
+  "category": "news",
+  "url": "https://techcrunch.com/",
+  "question": "What are the main stories on the front page?"
+ },
+ {
+  "id": "b-123",
+  "category": "news",
+  "url": "https://www.bloomberg.com/technology",
+  "question": "What are the main technology stories on this page?"
+ },
+ {
+  "id": "b-124",
+  "category": "news",
+  "url": "https://www.npr.org/sections/science/",
+  "question": "What are the main science stories on this page?"
+ },
+ {
+  "id": "b-125",
+  "category": "news",
+  "url": "https://www.aljazeera.com/economy/",
+  "question": "What are the main economy stories on this page?"
+ },
+ {
+  "id": "b-126",
+  "category": "government",
+  "url": "https://www.gov.uk/vat-rates",
+  "question": "What are the current VAT rates in the UK?"
+ },
+ {
+  "id": "b-127",
+  "category": "government",
+  "url": "https://www.gov.uk/national-minimum-wage-rates",
+  "question": "What are the current national minimum wage rates in the UK?"
+ },
+ {
+  "id": "b-128",
+  "category": "government",
+  "url": "https://www.irs.gov/filing/federal-income-tax-rates-and-brackets",
+  "question": "What are the US federal income tax brackets for a single filer?"
+ },
+ {
+  "id": "b-129",
+  "category": "government",
+  "url": "https://www.usa.gov/passport",
+  "question": "How do you apply for a US passport?"
+ },
+ {
+  "id": "b-130",
+  "category": "government",
+  "url": "https://www.bundesregierung.de/breg-de/aktuelles",
+  "question": "Was sind die aktuellen Meldungen der Bundesregierung?"
+ },
+ {
+  "id": "b-131",
+  "category": "government",
+  "url": "https://www.bundesfinanzministerium.de/Web/DE/Home/home.html",
+  "question": "Welche Themen stehen auf der Startseite?"
+ },
+ {
+  "id": "b-132",
+  "category": "government",
+  "url": "https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Bevoelkerung/Bevoelkerungsstand/_inhalt.html",
+  "question": "Wie viele Einwohner hat Deutschland laut Destatis?"
+ },
+ {
+  "id": "b-133",
+  "category": "government",
+  "url": "https://www.arbeitsagentur.de/arbeitslos-arbeit-finden/arbeitslosengeld",
+  "question": "Wie lange und wie viel Arbeitslosengeld bekommt man?"
+ },
+ {
+  "id": "b-134",
+  "category": "government",
+  "url": "https://www.bsi.bund.de/DE/Home/home_node.html",
+  "question": "Welche Warnungen und Themen zeigt das BSI auf der Startseite?"
+ },
+ {
+  "id": "b-135",
+  "category": "government",
+  "url": "https://european-union.europa.eu/principles-countries-history/country-profiles_en",
+  "question": "How many EU member countries are there and which are listed?"
+ },
+ {
+  "id": "b-136",
+  "category": "government",
+  "url": "https://commission.europa.eu/priorities-2024-2029_en",
+  "question": "What are the Commission's priorities for 2024 to 2029?"
+ },
+ {
+  "id": "b-137",
+  "category": "government",
+  "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html",
+  "question": "What are the current key ECB interest rates?"
+ },
+ {
+  "id": "b-138",
+  "category": "government",
+  "url": "https://www.who.int/news-room/fact-sheets/detail/malaria",
+  "question": "How many malaria cases and deaths were there according to the fact sheet?"
+ },
+ {
+  "id": "b-139",
+  "category": "government",
+  "url": "https://www.cdc.gov/flu/about/index.html",
+  "question": "What are the symptoms of flu according to the CDC?"
+ },
+ {
+  "id": "b-140",
+  "category": "government",
+  "url": "https://www.nasa.gov/missions/",
+  "question": "Which NASA missions are featured?"
+ },
+ {
+  "id": "b-141",
+  "category": "government",
+  "url": "https://www.esa.int/Science_Exploration/Space_Science",
+  "question": "Which space science missions are featured?"
+ },
+ {
+  "id": "b-142",
+  "category": "government",
+  "url": "https://www.nist.gov/pqcrypto",
+  "question": "Which post-quantum algorithms has NIST standardized?"
+ },
+ {
+  "id": "b-143",
+  "category": "government",
+  "url": "https://www.metoffice.gov.uk/weather/climate/climate-explained",
+  "question": "What is the difference between weather and climate?"
+ },
+ {
+  "id": "b-144",
+  "category": "government",
+  "url": "https://www.dwd.de/DE/klimaumwelt/klimawandel/klimawandel_node.html",
+  "question": "Was sagt der DWD zum Klimawandel in Deutschland?"
+ },
+ {
+  "id": "b-145",
+  "category": "government",
+  "url": "https://www.admin.ch/gov/de/start.html",
+  "question": "Welche Themen stehen auf der Startseite der Schweizer Bundesbehörden?"
+ },
+ {
+  "id": "b-146",
+  "category": "government",
+  "url": "https://www.oesterreich.gv.at/",
+  "question": "Welche Themen bietet das Portal oesterreich.gv.at?"
+ },
+ {
+  "id": "b-147",
+  "category": "government",
+  "url": "https://www.un.org/en/about-us/member-states",
+  "question": "How many member states does the UN have?"
+ },
+ {
+  "id": "b-148",
+  "category": "government",
+  "url": "https://www.imf.org/en/Publications/WEO",
+  "question": "What does the latest World Economic Outlook say about global growth?"
+ },
+ {
+  "id": "b-149",
+  "category": "government",
+  "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.CD",
+  "question": "Which countries have the largest GDP according to the page?"
+ },
+ {
+  "id": "b-150",
+  "category": "government",
+  "url": "https://www.oecd.org/en/topics/employment.html",
+  "question": "What does the OECD say about employment?"
+ },
+ {
+  "id": "b-151",
+  "category": "pdf-paper",
+  "url": "https://arxiv.org/pdf/1706.03762",
+  "question": "What architecture does this paper propose and what BLEU score does it report on WMT 2014 English-German?"
+ },
+ {
+  "id": "b-152",
+  "category": "pdf-paper",
+  "url": "https://arxiv.org/pdf/2005.14165",
+  "question": "How many parameters does the largest model in this paper have?"
+ },
+ {
+  "id": "b-153",
+  "category": "pdf-paper",
+  "url": "https://arxiv.org/pdf/1810.04805",
+  "question": "What two pre-training tasks does BERT use?"
+ },
+ {
+  "id": "b-154",
+  "category": "pdf-paper",
+  "url": "https://arxiv.org/abs/2307.09288",
+  "question": "What sizes of Llama 2 models were released?"
+ },
+ {
+  "id": "b-155",
+  "category": "pdf-paper",
+  "url": "https://arxiv.org/abs/2106.09685",
+  "question": "What does LoRA freeze and what does it train?"
+ },
+ {
+  "id": "b-156",
+  "category": "pdf-paper",
+  "url": "https://www.rfc-editor.org/rfc/rfc9293.pdf",
+  "question": "What does RFC 9293 specify and which RFC does it obsolete?"
+ },
+ {
+  "id": "b-157",
+  "category": "pdf-paper",
+  "url": "https://arxiv.org/pdf/2312.00752",
+  "question": "What architecture does this paper propose and how does it compare to Transformers?"
+ },
+ {
+  "id": "b-158",
+  "category": "pdf-paper",
+  "url": "https://www.who.int/publications/i/item/9789240086746",
+  "question": "What is this WHO publication about?"
+ },
+ {
+  "id": "b-159",
+  "category": "pdf-paper",
+  "url": "https://www.ipcc.ch/report/ar6/syr/downloads/report/IPCC_AR6_SYR_SPM.pdf",
+  "question": "How much has global surface temperature risen according to the summary?"
+ },
+ {
+  "id": "b-160",
+  "category": "pdf-paper",
+  "url": "https://meltdownattack.com/meltdown.pdf",
+  "question": "What does the Meltdown attack exploit and which processors are affected?"
+ },
+ {
+  "id": "b-161",
+  "category": "pdf-paper",
+  "url": "https://nvlpubs.nist.gov/nistpubs/ir/2016/NIST.IR.8105.pdf",
+  "question": "What does NISTIR 8105 recommend about quantum-resistant cryptography?"
+ },
+ {
+  "id": "b-162",
+  "category": "pdf-paper",
+  "url": "https://www.w3.org/TR/WCAG22/",
+  "question": "What are the new success criteria in WCAG 2.2?"
+ },
+ {
+  "id": "b-163",
+  "category": "pdf-paper",
+  "url": "https://www.ietf.org/rfc/rfc2616.txt",
+  "question": "Which HTTP methods does RFC 2616 define?"
+ },
+ {
+  "id": "b-164",
+  "category": "pdf-paper",
+  "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019323000106/aapl-20230930.htm",
+  "question": "What was Apple's total net sales in fiscal 2023?"
+ },
+ {
+  "id": "b-165",
+  "category": "pdf-paper",
+  "url": "https://abc.xyz/assets/investor/static/pdf/2023_alphabet_annual_report.pdf",
+  "question": "What was Alphabet's total revenue in 2023?"
+ },
+ {
+  "id": "b-166",
+  "category": "pdf-paper",
+  "url": "https://www.tesla.com/sites/default/files/downloads/tesla_impact_report_2023.pdf",
+  "question": "What does Tesla report about emissions avoided?"
+ },
+ {
+  "id": "b-167",
+  "category": "pdf-paper",
+  "url": "https://openreview.net/pdf?id=YicbFdNTTy",
+  "question": "What is the main contribution of this paper?"
+ },
+ {
+  "id": "b-168",
+  "category": "pdf-paper",
+  "url": "https://proceedings.neurips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf",
+  "question": "What is the title and main idea of this paper?"
+ },
+ {
+  "id": "b-169",
+  "category": "pdf-paper",
+  "url": "https://spectreattack.com/spectre.pdf",
+  "question": "What do Spectre attacks exploit?"
+ },
+ {
+  "id": "b-170",
+  "category": "pdf-paper",
+  "url": "https://datatracker.ietf.org/doc/pdf/rfc9000",
+  "question": "What is QUIC according to RFC 9000?"
+ },
+ {
+  "id": "b-171",
+  "category": "forum",
+  "url": "https://stackoverflow.com/questions/231767/what-does-the-yield-keyword-do-in-python",
+  "question": "What does yield do according to the accepted answer?"
+ },
+ {
+  "id": "b-172",
+  "category": "forum",
+  "url": "https://stackoverflow.com/questions/927358/how-do-i-undo-the-most-recent-local-commits-in-git",
+  "question": "How do you undo the most recent local commit according to the top answer?"
+ },
+ {
+  "id": "b-173",
+  "category": "forum",
+  "url": "https://stackoverflow.com/questions/11227809/why-is-processing-a-sorted-array-faster-than-processing-an-unsorted-array",
+  "question": "Why is processing a sorted array faster?"
+ },
+ {
+  "id": "b-174",
+  "category": "forum",
+  "url": "https://unix.stackexchange.com/questions/4126/what-is-the-exact-difference-between-a-terminal-a-shell-a-tty-and-a-con",
+  "question": "What is the difference between a terminal, a shell, a tty and a console?"
+ },
+ {
+  "id": "b-175",
+  "category": "forum",
+  "url": "https://superuser.com/questions/1192237/what-is-the-difference-between-sleep-and-hibernate",
+  "question": "What is the difference between sleep and hibernate?"
+ },
+ {
+  "id": "b-176",
+  "category": "forum",
+  "url": "https://serverfault.com/questions/1471/what-is-the-difference-between-a-hostname-and-a-fully-qualified-domain-name",
+  "question": "What is the difference between a hostname and an FQDN?"
+ },
+ {
+  "id": "b-177",
+  "category": "forum",
+  "url": "https://old.reddit.com/r/AskHistorians/top/?t=year",
+  "question": "What are the top questions in this subreddit this year?"
+ },
+ {
+  "id": "b-178",
+  "category": "forum",
+  "url": "https://www.reddit.com/r/programming/top/?t=month",
+  "question": "What are the top posts this month?"
+ },
+ {
+  "id": "b-179",
+  "category": "forum",
+  "url": "https://github.com/nodejs/node/issues/42868",
+  "question": "What is this issue about and what is its status?"
+ },
+ {
+  "id": "b-180",
+  "category": "forum",
+  "url": "https://github.com/python/cpython/pull/100000",
+  "question": "What does this pull request change?"
+ },
+ {
+  "id": "b-181",
+  "category": "forum",
+  "url": "https://discourse.mozilla.org/latest",
+  "question": "What topics are being discussed?"
+ },
+ {
+  "id": "b-182",
+  "category": "forum",
+  "url": "https://forum.ubuntuusers.de/",
+  "question": "Welche Themen werden im Forum diskutiert?"
+ },
+ {
+  "id": "b-183",
+  "category": "forum",
+  "url": "https://www.gutefrage.net/frage/wie-lange-ist-ein-ei-haltbar",
+  "question": "Wie lange ist ein Ei laut den Antworten haltbar?"
+ },
+ {
+  "id": "b-184",
+  "category": "forum",
+  "url": "https://math.stackexchange.com/questions/1/what-does-it-mean-to-have-a-determinant-equal-to-zero",
+  "question": "What does a zero determinant mean?"
+ },
+ {
+  "id": "b-185",
+  "category": "forum",
+  "url": "https://news.ycombinator.com/item?id=1",
+  "question": "What is this Hacker News item?"
+ },
+ {
+  "id": "b-186",
+  "category": "js-app",
+  "url": "https://quotes.toscrape.com/js/page/2/",
+  "question": "Which authors are quoted on this page?"
+ },
+ {
+  "id": "b-187",
+  "category": "js-app",
+  "url": "https://www.npmjs.com/package/react",
+  "question": "What is the latest version of react and how many weekly downloads does it have?"
+ },
+ {
+  "id": "b-188",
+  "category": "js-app",
+  "url": "https://pypi.org/project/requests/",
+  "question": "What is the latest version of requests and which Python versions does it support?"
+ },
+ {
+  "id": "b-189",
+  "category": "js-app",
+  "url": "https://crates.io/crates/serde",
+  "question": "What is the latest version of serde and how many downloads does it have?"
+ },
+ {
+  "id": "b-190",
+  "category": "js-app",
+  "url": "https://hub.docker.com/_/postgres",
+  "question": "Which tags of the postgres image are listed?"
+ },
+ {
+  "id": "b-191",
+  "category": "js-app",
+  "url": "https://www.youtube.com/@3blue1brown/about",
+  "question": "What is this channel about and how many subscribers does it have?"
+ },
+ {
+  "id": "b-192",
+  "category": "js-app",
+  "url": "https://x.com/nasa",
+  "question": "What does the NASA profile say and what are the latest posts?"
+ },
+ {
+  "id": "b-193",
+  "category": "js-app",
+  "url": "https://www.linkedin.com/company/microsoft/",
+  "question": "What does the Microsoft company page say about the company?"
+ },
+ {
+  "id": "b-194",
+  "category": "js-app",
+  "url": "https://www.instagram.com/natgeo/",
+  "question": "What does the National Geographic profile show?"
+ },
+ {
+  "id": "b-195",
+  "category": "js-app",
+  "url": "https://www.google.com/maps/place/Brandenburger+Tor",
+  "question": "What information does the page show about the Brandenburg Gate?"
+ },
+ {
+  "id": "b-196",
+  "category": "js-app",
+  "url": "https://open.spotify.com/artist/0OdUWJ0sBjDrqHygGUXeCF",
+  "question": "Which artist is this and what are their popular tracks?"
+ },
+ {
+  "id": "b-197",
+  "category": "js-app",
+  "url": "https://www.figma.com/pricing/",
+  "question": "What plans does Figma offer and what do they cost?"
+ },
+ {
+  "id": "b-198",
+  "category": "js-app",
+  "url": "https://www.notion.com/pricing",
+  "question": "What plans does Notion offer and what do they cost?"
+ },
+ {
+  "id": "b-199",
+  "category": "js-app",
+  "url": "https://vercel.com/pricing",
+  "question": "What plans does Vercel offer and what do they cost?"
+ },
+ {
+  "id": "b-200",
+  "category": "js-app",
+  "url": "https://www.cloudflare.com/plans/",
+  "question": "What plans does Cloudflare offer and what do they cost?"
+ }
+]

@@ -1,0 +1,16 @@
+{
+  "name": "shadowcrawllm",
+  "version": "0.38.0",
+  "description": "ShadowCrawLLM - private web reading for LLMs, VPN or nothing. Evidence cards with verbatim quotes instead of raw page text; MCP server and CLI; nothing leaves without a VPN tunnel.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": { "shadowcrawllm": "core/standalone/cli.mjs" },
+  "engines": { "node": ">=22" },
+  "os": ["linux"],
+  "keywords": ["mcp", "mcp-server", "llm", "web", "scraper", "crawler", "privacy", "vpn", "rag", "agent"],
+  "scripts": { "test": "node --test --test-concurrency=1 core/standalone/test/*.test.mjs" },
+  "repository": { "type": "git", "url": "git+https://github.com/shadowcrawllm/shadowcrawllm.git" },
+  "homepage": "https://github.com/shadowcrawllm/shadowcrawllm#readme",
+  "files": ["core/", "common/", "install.sh", "README.md", "LICENSE", "NOTICE", "SECURITY.md", "docs/", "examples/", "docker/"],
+  "private": false
+}

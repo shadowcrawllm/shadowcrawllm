@@ -1,0 +1,11 @@
+{
+  "name": "gx-webfetch-transport",
+  "version": "1.0.0",
+  "description": "Zieltransport von gx-webfetch (M9.2): wreq-js mit Chrome-Impersonation. Wird per npm ci in eine eigene Ablage installiert (Standard ~/.local/share/shadowcrawllm/node/, GX_WEBFETCH_NODE), nie ins Plugin.",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "wreq-js": "3.3.0"
+  }
+}

@@ -1,0 +1,41 @@
+# Unit tests, then a real installation on both architectures: every download is checked against pinned checksums, the self-test
+# measures the privacy promises, and a page is rendered inside the browser sandbox.
+name: test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm test
+      - name: Install (no VPN on a runner, so without the check)
+        run: |
+          sh install.sh --allow-direct --with-browser --with-semantic
+          sudo "$(command -v node)" ~/.local/share/shadowcrawllm/steuerung/node_modules/patchright-core/cli.js install-deps chromium-headless-shell
+          ~/.local/bin/shadowcrawllm apparmor | sudo tee /etc/apparmor.d/shadowcrawllm-browser
+          sudo apparmor_parser -r /etc/apparmor.d/shadowcrawllm-browser
+      - run: ~/.local/bin/shadowcrawllm selftest
+      - name: The strict check refuses a runner without a VPN
+        run: |
+          ~/.local/bin/shadowcrawllm egress && exit 1 || test $? = 3
+          ~/.local/bin/shadowcrawllm read https://example.org/ | tee out.txt || true
+          grep -q "no VPN tunnel - nothing was sent" out.txt
+      - name: Read and render with the check off
+        run: |
+          echo '{ "egress": "off" }' > ~/.config/shadowcrawllm/config.json
+          ~/.local/bin/shadowcrawllm doctor
+          ~/.local/bin/shadowcrawllm read https://example.org/ --question "What is this domain for?" --json | tee out.json | grep -q '"ok": true'
+          ~/.local/bin/shadowcrawllm read https://quotes.toscrape.com/js/ --question "What does Einstein say about the world?" --json | tee out.json
+          grep -q '"rendered": true' out.json && grep -q '"sandbox": true' out.json

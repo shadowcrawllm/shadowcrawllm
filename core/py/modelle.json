@@ -1,0 +1,25 @@
+{
+  "zweck": "gx-webfetch M19.1: lokale Modelle des Frage-Modus. Der Modell-Dienst laedt nur Dateien, deren Groesse und sha256 hier stimmen; py/modelle_laden.py holt sie einmalig (Einrichten, nie zur Laufzeit).",
+  "modelle": {
+    "e5": {
+      "ordner": "multilingual-e5-small",
+      "repo": "Xenova/multilingual-e5-small",
+      "revision": "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+      "lizenz": "MIT (Basismodell intfloat/multilingual-e5-small; ONNX-Export Xenova, quantisiert)",
+      "dateien": [
+        {"pfad": "model_quantized.onnx", "quelle": "onnx/model_quantized.onnx", "bytes": 118308185, "sha256": "f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193"},
+        {"pfad": "tokenizer.json", "quelle": "tokenizer.json", "bytes": 17082730, "sha256": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39"}
+      ]
+    },
+    "vorstufe": {
+      "ordner": "potion-multilingual-128M",
+      "repo": "minishlab/potion-multilingual-128M",
+      "revision": "73908c3438cf03b6a01bcb9611d62b23d0726f08",
+      "lizenz": "MIT",
+      "dateien": [
+        {"pfad": "model.safetensors", "quelle": "model.safetensors", "bytes": 512361560, "sha256": "14b5eb39cb4ce5666da8ad1f3dc6be4346e9b2d601c073302fa0a31bf7943397"},
+        {"pfad": "tokenizer.json", "quelle": "tokenizer.json", "bytes": 18616131, "sha256": "19f1909063da3cfe3bd83a782381f040dccea475f4816de11116444a73e1b6a1"}
+      ]
+    }
+  }
+}

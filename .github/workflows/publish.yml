@@ -1,0 +1,42 @@
+# Publishes to npm when a release is published on GitHub. Uses npm Trusted Publishing (OIDC): no token is stored
+# anywhere; npm must list this repository and workflow file as the package's trusted publisher. Tests run in a job of their own,
+# without the right to publish. Actions are pinned by commit, npm by version.
+name: publish
+on:
+  release:
+    types: [published]
+permissions: {}
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm test
+  publish:
+    needs: test
+    runs-on: ubuntu-24.04
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: npm install -g npm@11.21.3 --ignore-scripts
+      - name: Publish, unless this version is there already (the first one goes up by hand, npm needs the package to exist)
+        run: |
+          V=$(node -p "require('./package.json').version")
+          if [ "$(npm view "shadowcrawllm@$V" version 2>/dev/null)" = "$V" ]; then echo "$V is on npm already"; exit 0; fi
+          npm publish --access public --ignore-scripts

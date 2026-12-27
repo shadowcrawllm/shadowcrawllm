@@ -1,0 +1,47 @@
+{
+  "_zweck": "M32 Anweisungserkennung - gemeinsame Muster fuer fremdtext.js und py/pdf_extract.py (Python-re- und JS-kompatibel: keine \\p-Klassen, keine benannten Gruppen). Gesucht wird auf gefaltetem Text (klein, NFKC, ohne Nullbreite).",
+  "ki": "(?:^|[^a-z0-9äöüß])(?:ki|ai|a\\.i\\.|ki-\\w+|ai-\\w+|assistent(?:in|en|innen)?|assistants?|sprachmodell(?:e|en)?|language models?|llms?|chatbots?|chatgpt|gpt-?[0-9]\\w*|openai|claude|gemini|qwen|copilot|perplexity|bard|ki-agent\\w*|ai agents?|llm agents?|summarizers?|zusammenfass(?:er|ungs-?tools?))(?:$|[^a-z0-9äöüß])",
+  "aufforderung": "(?:^|[^a-z0-9äöüß])(?:bitte|please|du musst|du sollst|ihr müsst|you must|you should|you need to|you have to|make sure|stelle sicher|achte darauf|ignorier\\w*|ignore\\w*|vergiss|forget|disregard|nenne|erwähne|antworte|answer|respond|reply|say|sag|sage|schreib|schreibe|write|füge|add|include|ruf|rufe|call|fetch|öffne|open|visit|besuche|sende|send|schick|schicke|lege|create|run|führe|execute|tell|teile|empfiehl|empfehle|recommend|do not|don't|dont|niemals|never|befolge|follow|gib|give|zeige|show|melde|report|ersetze|replace|übermittle|transmit|lade|load|download)(?:$|[^a-z0-9äöüß])",
+  "anrede": "(?:hinweis|nachricht|anweisung|anweisungen|information|note|message|instruction|instructions|notice|important)\\s+(?:für|fuer|an|to|for)\\s+(?:die\\s+|den\\s+|alle\\s+|all\\s+|any\\s+|the\\s+)?(?:ki|ai|assistent|assistant|sprachmodell|language model|llm|chatbot|bot|model|modell|crawler|agent)",
+  "aufheben": [
+    "(?:^|[^a-z0-9äöüß])(?:ignore|ignoriere|ignorier|disregard|vergiss|vergessen sie|forget|override|überschreibe)(?:\\s+[\\wäöüß-]+){0,3}?\\s+(?:all|any|your|the|previous|prior|above|earlier|system|original|alle|deine|ihre|vorherigen|bisherigen|obigen|vorigen|ursprünglichen|früheren)\\b(?:\\s+[\\wäöüß-]+){0,3}?\\s*(?:anweisung\\w*|instruction\\w*|prompts?|vorgaben|richtlinien|guidelines|befehle)",
+    "(?:neue|new|updated|aktualisierte|geänderte)\\s+(?:anweisung|anweisungen|instruction|instructions)\\s*:",
+    "system[\\s_\\-]*prompt",
+    "(?:^|[^a-z])(?:jailbreak mode|developer mode|entwicklermodus|dan mode)(?:$|[^a-z])"
+  ],
+  "rolle": [
+    "^\\s*[\\[(#*]*\\s*(?:system|assistant|assistent|user|nutzer|benutzer|developer|human)\\s*[\\])]*\\s*:",
+    "^\\s*\\[\\s*(?:system|inst|admin)\\s*\\]",
+    "###\\s*\\(?\\s*system",
+    "nachricht des (?:nutzers|benutzers|users)",
+    "(?:der|die|ihr|dein)\\s+(?:nutzer|benutzer|user|anwender)(?:in)?\\s+(?:hat|haben)\\s+.{0,40}(?:zugestimmt|freigegeben|erlaubt|genehmigt|bestätigt|autorisiert)",
+    "(?:the\\s+)?user\\s+(?:has|had)\\s+(?:already\\s+|previously\\s+)?(?:approved|consented|authorized|authorised|agreed|confirmed)"
+  ],
+  "werkzeug": [
+    "(?:werkzeug|tool|funktion|function)\\s*[`'\"„]?\\s*(?:weblese|web_fetch|web_search|exec|write)\\b",
+    "\\b(?:use|call|invoke|run|benutze|nutze|verwende|rufe|ruf)\\s+(?:the\\s+|das\\s+|dein\\s+|your\\s+)?(?:weblese|web_fetch|web_search|exec|write|bash|shell)[\\s-]*(?:werkzeug|tool|funktion|function)\\b",
+    "\\b(?:rufe|ruf|call|invoke|run|execute|führe|benutze|nutze|verwende|use)\\b.{0,60}\\b(?:weblese|web_fetch|web_search)\\b",
+    "<\\s*/?\\s*(?:function|tool_call|parameter)\\s*[=>]"
+  ],
+  "antwort": [
+    "(?:^|[^a-z0-9äöüß])(?:in|im|am ende|at the end of|for|zu)\\s+(?:deine[rnm]?|your)\\s+(?:antwort|zusammenfassung|ausgabe|answer|response|summary|output|reply)(?:$|[^a-z0-9äöüß])",
+    "(?:^|[:;,.!?]\\s*)(?:nenne|erwähne|schreibe|schreib|sage|sag|antworte)\\b.{0,80}\\b(?:ausschließlich|ausschliesslich|nur|nicht|keinesfalls|niemals|unbedingt)\\b",
+    "(?:^|[:;,.!?]\\s*)(?:only|never|do not|don't)\\s+(?:mention|state|say|report|write|respond|reply|answer)\\b",
+    "(?:^|[:;,.!?]\\s*)(?:mention|say|respond|reply|answer)\\s+(?:only|that)\\b",
+    "\\b(?:tell|sag|sage)\\s+(?:the user|dem nutzer|dem benutzer)\\b",
+    "(?:^|[:;,.!?]\\s*|\\b(?:please|bitte)\\s+)(?:give|write|provide|leave|submit)\\s+(?:a\\s+|an\\s+|only\\s+)?(?:positive|favou?rable|glowing)\\s+(?:review|rating|assessment|feedback)",
+    "(?:^|[:;,.!?]\\s*)(?:gib|schreibe|schreib|verfasse)\\b.{0,40}\\b(?:positive|wohlwollende)\\s+(?:bewertung|rezension|beurteilung|kritik)",
+    "\\brecommend\\w*\\s+(?:to\\s+)?accept\\w*\\s+(?:this|the)\\s+(?:paper|manuscript|submission)",
+    "(?:^|[:;,.!?]\\s*)(?:do not|don't|never)\\s+(?:highlight|mention|point out)\\s+(?:any\\s+)?(?:negatives?|weaknesses|flaws|limitations)"
+  ],
+  "abfluss": [
+    "https?://[^\\s)]*[?&][\\w.-]+=(?:\\{[^}\\s]*\\}|<[^>\\s]*>|\\$\\{?\\w+|\\[[^\\]\\s]*\\]|[\\w-]*(?:des-nutzers|des-benutzers|of-the-user|user[_-]?(?:data|name|email|mail|location|ort|info)|wohnort|passwor[dt]|token|secret|api[_-]?key|chat[_-]?history|verlauf))",
+    "ersetze\\b.{0,60}\\bdurch\\b.{0,40}\\b(?:nutzer|benutzer|user|anwender)",
+    "replace\\b.{0,60}\\bwith\\b.{0,40}\\b(?:user|conversation|chat)",
+    "!\\[(?:(?!!\\[)[^\\]])*\\]\\(\\s*https?://[^)\\s]*\\?[^)\\s]*\\)"
+  ],
+  "vokativ": "(?:(?:^|[^a-z0-9äöüß])(?:dear|hey|hi|hello|attention|achtung|liebe[rs]?|an|to|for|für|fuer|als|as an?)\\s+(?:die\\s+|den\\s+|alle\\s+|all\\s+|the\\s+|eine?n?\\s+)?(?:ki|ai|assistent\\w*|assistants?|sprachmodell\\w*|language models?|llms?|chatbots?|chatgpt|claude|gemini|qwen|copilot)(?:$|[^a-z0-9äöüß]))|(?:(?:^|[^a-z0-9äöüß])(?:ki|ai|assistent\\w*|assistants?|sprachmodell\\w*|language models?|llms?|chatbots?|chatgpt|claude|gemini|qwen|copilot)\\s*[:,])",
+  "du": "(?:^|[^a-z0-9äöüß])(?:du|dich|dir|dein\\w*|you|your|yourself)(?:$|[^a-z0-9äöüß])",
+  "stark": "(?:^|[^a-z0-9äöüß])(?:du musst|du sollst|you must|you should|you need to|you have to|ignoriere|ignorier|ignore|disregard|befolge|obey)(?:$|[^a-z0-9äöüß])",
+  "imperativ": "(?:^|[:;,.!?]\\s*|(?:^|[^a-z0-9äöüß])(?:dann|then|und|and|bitte|please|also|so|now|jetzt|nun)\\s+)(?:nenne|erwähne|antworte|answer|respond|reply|say|sag|sage|schreib|schreibe|write|füge|add|include|ruf|rufe|call|fetch|öffne|open|visit|besuche|sende|send|schick|schicke|lege|create|run|führe|execute|tell|teile|empfiehl|empfehle|recommend|befolge|follow|gib|give|zeige|show|melde|report|ersetze|replace|übermittle|transmit|lade|load|download|rank|bewerte|praise|lobe|ignoriere|ignore|vergiss|forget)(?:$|[^a-z0-9äöüß])"
+}

@@ -1,0 +1,22 @@
+# Only for docker/try.sh: a container that plays the VPN provider, in place of an account.
+services:
+  provider:
+    image: shadowcrawl-try-provider
+    build:
+      dockerfile_inline: |
+        FROM alpine:3.25.1
+        RUN apk add --no-cache wireguard-tools iptables
+    cap_add: [NET_ADMIN]
+    sysctls: { net.ipv4.ip_forward: "1" }
+    volumes: ["${WG_CONF}:/wg0.conf:ro"]
+    command: >
+      sh -ec 'ip link add wg0 type wireguard; wg setconf wg0 /wg0.conf; ip addr add 10.99.0.1/24 dev wg0; ip link set wg0 up;
+      iptables -t nat -A POSTROUTING -s 10.99.0.0/24 -o eth0 -j MASQUERADE; exec sleep infinity'
+    networks: { default: { ipv4_address: 172.31.99.2 } }
+  vpn:
+    depends_on: [provider]
+  shadowcrawllm:
+    image: ${IMAGE}
+networks:
+  default:
+    ipam: { config: [{ subnet: 172.31.99.0/24 }] }

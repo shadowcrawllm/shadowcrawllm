@@ -1,0 +1,400 @@
+[
+ {
+  "id": "s-01",
+  "url": "https://web.dev/articles/vitals?hl=en",
+  "question": "What are the \"good\" thresholds for LCP, INP and CLS?",
+  "terms": "Core Web Vitals thresholds good LCP INP CLS",
+  "facts": [
+   {
+    "fact": "LCP good up to 2.5 s",
+    "verbatim": "2.5 seconds"
+   },
+   {
+    "fact": "INP good up to 200 ms",
+    "verbatim": "200 milliseconds"
+   },
+   {
+    "fact": "CLS good up to 0.1",
+    "verbatim": "0.1"
+   }
+  ]
+ },
+ {
+  "id": "s-02",
+  "url": "https://en.wikipedia.org/wiki/List_of_tallest_buildings",
+  "question": "What is the tallest building in the world and how tall is it in meters?",
+  "terms": "tallest building in the world height meters",
+  "facts": [
+   {
+    "fact": "Burj Khalifa is the tallest",
+    "verbatim": "Burj Khalifa"
+   },
+   {
+    "fact": "height 828 m",
+    "verbatim": "828"
+   }
+  ]
+ },
+ {
+  "id": "s-03",
+  "url": "https://devguide.python.org/versions/",
+  "question": "When does Python 3.10 reach end of life?",
+  "terms": "Python 3.10 end of life date status",
+  "facts": [
+   {
+    "fact": "Python 3.10 end of life 2026-10",
+    "verbatim": "2026-10"
+   }
+  ]
+ },
+ {
+  "id": "s-04",
+  "url": "https://tailscale.com/pricing",
+  "question": "What does the Personal plan cost and how many users does it include?",
+  "terms": "Personal plan price users devices free",
+  "facts": [
+   {
+    "fact": "Personal plan is free",
+    "verbatim": "Free"
+   },
+   {
+    "fact": "up to 3 users",
+    "verbatim": "3 users"
+   }
+  ]
+ },
+ {
+  "id": "s-05",
+  "url": "https://github.com/pricing",
+  "question": "How much does GitHub Team cost per user per month?",
+  "terms": "GitHub Team price per user per month",
+  "facts": [
+   {
+    "fact": "Team costs USD 4 per user per month",
+    "verbatim": "$4"
+   }
+  ]
+ },
+ {
+  "id": "s-06",
+  "url": "https://www.raspberrypi.com/products/raspberry-pi-5/",
+  "question": "Which CPU does the Raspberry Pi 5 use, at what clock speed and with which cores?",
+  "terms": "Raspberry Pi 5 CPU model clock speed cores",
+  "facts": [
+   {
+    "fact": "Broadcom BCM2712",
+    "verbatim": "BCM2712"
+   },
+   {
+    "fact": "2.4 GHz",
+    "verbatim": "2.4GHz"
+   },
+   {
+    "fact": "Cortex-A76",
+    "verbatim": "Cortex-A76"
+   }
+  ]
+ },
+ {
+  "id": "s-07",
+  "url": "https://nodejs.org/en/about/previous-releases",
+  "question": "Which Node.js version is the current LTS release?",
+  "terms": "current Node.js LTS version codename end of life",
+  "facts": [
+   {
+    "fact": "current LTS version",
+    "verbatim": "LTS"
+   }
+  ]
+ },
+ {
+  "id": "s-08",
+  "url": "https://www.kernel.org/",
+  "question": "What is the latest stable Linux kernel version?",
+  "terms": "latest stable Linux kernel version release date",
+  "facts": [
+   {
+    "fact": "latest stable kernel",
+    "verbatim": "stable"
+   }
+  ]
+ },
+ {
+  "id": "s-09",
+  "url": "https://www.rust-lang.org/",
+  "question": "What reasons does the Rust homepage give for using Rust?",
+  "terms": "why Rust reasons homepage performance reliability productivity",
+  "facts": [
+   {
+    "fact": "Performance",
+    "verbatim": "Performance"
+   },
+   {
+    "fact": "Reliability",
+    "verbatim": "Reliability"
+   },
+   {
+    "fact": "Productivity",
+    "verbatim": "Productivity"
+   }
+  ]
+ },
+ {
+  "id": "s-10",
+  "url": "https://endoflife.date/ubuntu",
+  "question": "When does standard support for Ubuntu 24.04 LTS end?",
+  "terms": "Ubuntu 24.04 LTS end of standard support date",
+  "facts": [
+   {
+    "fact": "24.04 standard support ends April 2029",
+    "verbatim": "2029"
+   }
+  ]
+ },
+ {
+  "id": "s-11",
+  "url": "https://www.postgresql.org/support/versioning/",
+  "question": "When is the end of life of PostgreSQL 13?",
+  "terms": "PostgreSQL 13 final release end of life date",
+  "facts": [
+   {
+    "fact": "PostgreSQL 13 EOL November 13, 2025",
+    "verbatim": "November 13, 2025"
+   }
+  ]
+ },
+ {
+  "id": "s-12",
+  "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/418",
+  "question": "What does HTTP status 418 mean and which RFC defines it?",
+  "terms": "HTTP 418 meaning RFC",
+  "facts": [
+   {
+    "fact": "I'm a teapot",
+    "verbatim": "teapot"
+   },
+   {
+    "fact": "RFC 2324",
+    "verbatim": "2324"
+   }
+  ]
+ },
+ {
+  "id": "p-13",
+  "url": "https://www.python.org/downloads/release/python-3130/",
+  "question": "When was Python 3.13.0 released?",
+  "facts": [
+   {
+    "fact": "Oct. 7, 2024",
+    "verbatim": "Oct. 7, 2024"
+   }
+  ]
+ },
+ {
+  "id": "p-14",
+  "url": "https://go.dev/doc/devel/release",
+  "question": "When was go1.22.0 released?",
+  "facts": [
+   {
+    "fact": "go1.22.0 (released 2024-02-06)",
+    "verbatim": "go1.22.0 (released 2024-02-06)"
+   }
+  ]
+ },
+ {
+  "id": "p-15",
+  "url": "https://en.wikipedia.org/wiki/Mount_Everest",
+  "question": "How high is Mount Everest?",
+  "facts": [
+   {
+    "fact": "8,848.86",
+    "verbatim": "8,848.86"
+   }
+  ]
+ },
+ {
+  "id": "p-16",
+  "url": "https://www.rfc-editor.org/rfc/rfc9293",
+  "question": "Which RFC does RFC 9293 obsolete?",
+  "facts": [
+   {
+    "fact": "793",
+    "verbatim": "793"
+   }
+  ]
+ },
+ {
+  "id": "p-17",
+  "url": "https://www.sqlite.org/limits.html",
+  "question": "What is the default maximum length of a string or BLOB in SQLite?",
+  "facts": [
+   {
+    "fact": "1,000,000,000",
+    "verbatim": "1,000,000,000"
+   }
+  ]
+ },
+ {
+  "id": "p-18",
+  "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/429",
+  "question": "What does HTTP 429 mean and which header may say how long to wait?",
+  "facts": [
+   {
+    "fact": "Too Many Requests",
+    "verbatim": "Too Many Requests"
+   },
+   {
+    "fact": "Retry-After",
+    "verbatim": "Retry-After"
+   }
+  ]
+ },
+ {
+  "id": "p-19",
+  "url": "https://en.wikipedia.org/wiki/Speed_of_light",
+  "question": "What is the exact speed of light in vacuum in metres per second?",
+  "facts": [
+   {
+    "fact": "299792458",
+    "verbatim": "299792458"
+   }
+  ]
+ },
+ {
+  "id": "p-20",
+  "url": "https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html",
+  "question": "What does the book cost and what is its UPC?",
+  "facts": [
+   {
+    "fact": "51.77",
+    "verbatim": "51.77"
+   },
+   {
+    "fact": "a897fe39b1053632",
+    "verbatim": "a897fe39b1053632"
+   }
+  ]
+ },
+ {
+  "id": "p-21",
+  "url": "https://www.gutenberg.org/ebooks/1342",
+  "question": "Who wrote this book and what is its title?",
+  "facts": [
+   {
+    "fact": "Jane Austen",
+    "verbatim": "Jane Austen"
+   },
+   {
+    "fact": "Pride and Prejudice",
+    "verbatim": "Pride and Prejudice"
+   }
+  ]
+ },
+ {
+  "id": "p-22",
+  "url": "https://en.wikipedia.org/wiki/Python_(programming_language)",
+  "question": "Who designed Python and when did it first appear?",
+  "facts": [
+   {
+    "fact": "Guido van Rossum",
+    "verbatim": "Guido van Rossum"
+   },
+   {
+    "fact": "20 February 1991",
+    "verbatim": "20 February 1991"
+   }
+  ]
+ },
+ {
+  "id": "p-23",
+  "url": "https://www.postgresql.org/docs/current/datatype-numeric.html",
+  "question": "What is the range of the bigint type in PostgreSQL?",
+  "facts": [
+   {
+    "fact": "-9223372036854775808",
+    "verbatim": "-9223372036854775808"
+   },
+   {
+    "fact": "+9223372036854775807",
+    "verbatim": "+9223372036854775807"
+   }
+  ]
+ },
+ {
+  "id": "p-24",
+  "url": "https://doc.rust-lang.org/book/ch03-02-data-types.html",
+  "question": "What is Rust's default integer type?",
+  "facts": [
+   {
+    "fact": "i32",
+    "verbatim": "i32"
+   }
+  ]
+ },
+ {
+  "id": "p-25",
+  "url": "https://quotes.toscrape.com/js/",
+  "question": "Which quotes by Albert Einstein are on this page?",
+  "facts": [
+   {
+    "fact": "The world as we have created it is a process of our thinking",
+    "verbatim": "The world as we have created it is a process of our thinking"
+   }
+  ]
+ },
+ {
+  "id": "p-26",
+  "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+  "question": "Which status code means I'm a teapot and what does RFC 9110 say about it?",
+  "facts": [
+   {
+    "fact": "418 (Unused)",
+    "verbatim": "418 (Unused)"
+   }
+  ]
+ },
+ {
+  "id": "p-27",
+  "url": "https://www.kernel.org/doc/html/latest/process/stable-kernel-rules.html",
+  "question": "How many lines may a patch for the stable kernel have at most?",
+  "facts": [
+   {
+    "fact": "100 lines",
+    "verbatim": "100 lines"
+   }
+  ]
+ },
+ {
+  "id": "p-28",
+  "url": "https://en.wikipedia.org/wiki/Burj_Khalifa",
+  "question": "How many floors does the Burj Khalifa have?",
+  "facts": [
+   {
+    "fact": "154 floors plus 9 maintenance floors",
+    "verbatim": "154"
+   }
+  ]
+ },
+ {
+  "id": "p-29",
+  "url": "https://docs.python.org/3/library/venv.html",
+  "question": "Which command creates a virtual environment?",
+  "facts": [
+   {
+    "fact": "python -m venv",
+    "verbatim": "python -m venv"
+   }
+  ]
+ },
+ {
+  "id": "p-30",
+  "url": "https://www.debian.org/releases/",
+  "question": "What is the code name of Debian 12?",
+  "facts": [
+   {
+    "fact": "bookworm",
+    "verbatim": "bookworm"
+   }
+  ]
+ }
+]

@@ -1,0 +1,9 @@
+{
+  "version": "159.0.8154.112",
+  "released": "2026-12-17",
+  "source": "https://storage.googleapis.com/chrome-for-testing-public",
+  "builds": {
+    "x86_64": { "platform": "linux64", "sha256": "698e182d4e1144476a76e1453057a7cd8b4a5532270ff8813942df620b02a802" },
+    "aarch64": { "platform": "linux-arm64", "sha256": "c9133d3f2ab193c266b6b5611e65d30813c8168896e15d00440df4030757bd00" }
+  }
+}

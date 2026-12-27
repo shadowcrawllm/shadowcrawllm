@@ -1,0 +1,6 @@
+# gx-webfetch M19.2: rs-trafilatura (Rust, MIT OR Apache-2.0) als feste Option des Schalters extraktor "rs".
+# Fuer Linux aarch64 gibt es kein fertiges Rad auf PyPI; gebaut wird aus der Quelle (sdist) mit festgelegtem
+# Bauwerkzeug. Beide Dateien mit sha256 (PyPI-Digest, geprueft 14.12.2026). Die Rust-Crates kommen aus Cargo.lock
+# (mit Pruefsummen, Cargo --locked). Einrichten: py/einrichten-rs.sh <venv>.
+maturin==1.16.0 --hash=sha256:e285ec9eb10243d45d10417178cb2eb76e0cbb184d0aa4378b503489fa12ee78
+rs-trafilatura==0.1.1 --hash=sha256:d149bb64482ea5e09909205f98fe701733fa4cf61a2b15c281b8a4f3bf6cea7d

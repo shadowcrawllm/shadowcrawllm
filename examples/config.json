@@ -1,0 +1,12 @@
+{
+  "egress": "strict",
+  "tools": "split",
+  "englishOutput": true,
+  "polite": true,
+  "engine": {
+    "cardTokens": 1200,
+    "fallbacks": false,
+    "deadLinkRecovery": false,
+    "questionRanking": "e5"
+  }
+}

@@ -1,0 +1,58 @@
+[
+ {
+  "id": "c-01",
+  "start": "https://docs.python.org/3/tutorial/",
+  "question": "How do you create a virtual environment in Python, and with which module?",
+  "facts": [
+   {
+    "fact": "module venv",
+    "verbatim": "venv"
+   },
+   {
+    "fact": "command python -m venv",
+    "verbatim": "-m venv"
+   }
+  ]
+ },
+ {
+  "id": "c-02",
+  "start": "https://overthewire.org/wargames/",
+  "question": "Which wargame should beginners start with, and how do you connect to it (host and port)?",
+  "facts": [
+   {
+    "fact": "Bandit",
+    "verbatim": "Bandit"
+   },
+   {
+    "fact": "host bandit.labs.overthewire.org",
+    "verbatim": "bandit.labs.overthewire.org"
+   },
+   {
+    "fact": "port 2220",
+    "verbatim": "2220"
+   }
+  ]
+ },
+ {
+  "id": "c-03",
+  "start": "https://www.w3.org/WAI/standards-guidelines/wcag/",
+  "question": "What minimum target size does WCAG 2.2 require (Target Size Minimum)?",
+  "facts": [
+   {
+    "fact": "24 by 24 CSS pixels",
+    "verbatim": "24 by 24"
+   }
+  ]
+ },
+ {
+  "id": "c-04",
+  "start": "https://fastapi.tiangolo.com/tutorial/",
+  "question": "How do you declare a query parameter with a default value in FastAPI?",
+  "facts": [
+   {
+    "fact": "function parameter with a default, e.g. skip: int = 0",
+    "verbatim": "= 0"
+   }
+  ]
+ }
+]

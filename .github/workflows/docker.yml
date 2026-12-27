@@ -1,0 +1,54 @@
+# Builds the container image on both architectures and tries it: diagnosis, self-test, a page rendered inside the browser sandbox,
+# and the compose file with a WireGuard tunnel in place of a provider. Pushes the image only for a published release.
+name: docker
+on:
+  push:
+    branches: [main]
+  pull_request:
+  release:
+    types: [published]
+permissions: {}
+env:
+  IMAGE: ghcr.io/${{ github.repository }}
+jobs:
+  image:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-24.04, arch: amd64 }
+          - { os: ubuntu-24.04-arm, arch: arm64 }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: docker build -t shadowcrawllm:local --build-arg WITH_BROWSER=1 .
+      - name: Try the image
+        run: sh docker/try.sh shadowcrawllm:local
+      - name: Push by architecture
+        if: github.event_name == 'release'
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker tag shadowcrawllm:local "$IMAGE:$TAG-${{ matrix.arch }}"
+          docker push "$IMAGE:$TAG-${{ matrix.arch }}"
+  manifest:
+    if: github.event_name == 'release'
+    needs: image
+    runs-on: ubuntu-24.04
+    permissions:
+      packages: write
+    steps:
+      - env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker buildx imagetools create -t "$IMAGE:$TAG" -t "$IMAGE:latest" "$IMAGE:$TAG-amd64" "$IMAGE:$TAG-arm64"
