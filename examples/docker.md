@@ -1,11 +1,23 @@
 # Docker
 
-## Build
+## Get the image
+
+```sh
+docker pull ghcr.io/shadowcrawllm/shadowcrawllm:latest   # or a fixed version, e.g. :v0.38.1
+docker tag ghcr.io/shadowcrawllm/shadowcrawllm:latest shadowcrawllm:local   # the name compose.yaml uses
+docker tag shadowcrawllm:local shadowcrawllm                                # the name in the commands below
+```
+
+It is built on GitHub for x86_64 and aarch64 from the tagged source and contains the headless browser, not the ranking models
+(questions use word ranking). `docker/seccomp-browser.json` and `compose.yaml` come with this repository.
+
+## Or build it
 
 ```sh
 docker build -t shadowcrawllm .                              # read, search, crawl (no JavaScript rendering)
 docker build -t shadowcrawllm --build-arg WITH_BROWSER=1 .   # plus headless Chromium (~400 MB more)
 docker build -t shadowcrawllm --build-arg WITH_SEMANTIC=1 .  # plus the local ranking models (~800 MB)
+docker tag shadowcrawllm shadowcrawllm:local                 # for compose.yaml
 ```
 
 The build downloads packages from PyPI and npm (and Chromium). Build it behind your VPN if your build host's IP

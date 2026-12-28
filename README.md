@@ -160,12 +160,13 @@ No GPU, no LLM service, no account.
 ## Docker
 
 ```sh
-docker build -t shadowcrawllm --build-arg WITH_BROWSER=1 .
+docker pull ghcr.io/shadowcrawllm/shadowcrawllm:latest      # x86_64 and aarch64, with the browser
+docker tag ghcr.io/shadowcrawllm/shadowcrawllm:latest shadowcrawllm:local
 docker compose up -d vpn                    # gluetun with your VPN provider, see compose.yaml
 docker compose run --rm -T shadowcrawllm mcp
 ```
 
-The container shares the VPN container's network, so its traffic can only leave through the tunnel, and the strict
+Or build it yourself: `docker build -t shadowcrawllm:local --build-arg WITH_BROWSER=1 .` The container shares the VPN container's network, so its traffic can only leave through the tunnel, and the strict
 check inside sees the tunnel. Details: [examples/docker.md](examples/docker.md).
 
 ## How it compares
@@ -199,7 +200,6 @@ vulnerabilities: [SECURITY.md](SECURITY.md).
 - **A browser that is already warm** for the first JavaScript page, and thrown away after each use.
 - **More speed**: shorter waiting in the browser, a faster VPN check, and reading more pages without a browser.
 - **Protection against tarpits**: endless generated pages that keep crawlers busy.
-- **A public Docker image.** Until then you build it yourself, see [Docker](#docker).
 
 ## What it does not do (yet)
 
